@@ -1,37 +1,41 @@
-import { projects } from "@/data/projects";
-import type { Project } from "@/types";
+import { developmentAreas, projects } from "@/data/projects";
+import { localize, type Locale } from "@/i18n/config";
+import type { DevelopmentArea, Project } from "@/types";
 
 /** Public projects only — planned and in-progress projects are never exposed. Featured first. */
-export function getPublishedProjects(): Project[] {
-  return projects
-    .filter((p) => p.status === "published")
-    .sort((a, b) => Number(b.featured) - Number(a.featured));
+export function getPublishedProjects(lang: Locale): Project[] {
+  return localize(
+    projects.filter((p) => p.status === "published").sort((a, b) => Number(b.featured) - Number(a.featured)),
+    lang,
+  );
 }
 
-export function getPublishedProjectBySlug(slug: string): Project | undefined {
-  return getPublishedProjects().find((p) => p.slug === slug);
+export function getPublishedSlugs(): string[] {
+  return projects.filter((p) => p.status === "published").map((p) => p.slug);
+}
+
+export function getPublishedProjectBySlug(slug: string, lang: Locale): Project | undefined {
+  return getPublishedProjects(lang).find((p) => p.slug === slug);
 }
 
 /** Previous / next published projects, in catalogue order. */
-export function getAdjacentProjects(slug: string): { previous?: Project; next?: Project } {
-  const list = getPublishedProjects();
+export function getAdjacentProjects(slug: string, lang: Locale): { previous?: Project; next?: Project } {
+  const list = getPublishedProjects(lang);
   const index = list.findIndex((p) => p.slug === slug);
   if (index === -1) return {};
   return { previous: list[index - 1], next: list[index + 1] };
 }
 
-/** Flat, de-duplicated technology list (used by search and card tags). */
+export function getDevelopmentAreas(lang: Locale): DevelopmentArea[] {
+  return localize(developmentAreas, lang);
+}
+
+/** Flat, de-duplicated technology list (used by search). */
 export function getProjectTechnologies(project: Project): string[] {
   return [...new Set(Object.values(project.technologies).flat())];
 }
 
-/** "2026-12" → "Dec 2026" */
-export function formatMonth(value?: string): string | undefined {
-  if (!value) return undefined;
-  const [year, month] = value.split("-").map(Number);
-  return new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+/** Curated tags when provided, otherwise every technology. */
+export function getProjectTags(project: Project): string[] {
+  return project.tags?.length ? project.tags : getProjectTechnologies(project);
 }

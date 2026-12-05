@@ -4,22 +4,20 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { activeSocials, personal } from "@/data/personal";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
 
-export function Contact() {
+export function Contact({ lang, dict }: { lang: Locale; dict: Dictionary["contact"] }) {
   const channels = [
-    { icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
-    { icon: Phone, label: "Phone", value: personal.phone, href: `tel:${personal.phone.replace(/\s/g, "")}` },
-    { icon: MapPin, label: "Location", value: personal.location },
+    { icon: Mail, label: dict.email, value: personal.email, href: `mailto:${personal.email}` },
+    { icon: Phone, label: dict.phone, value: personal.phone, href: `tel:${personal.phone.replace(/\s/g, "")}` },
+    { icon: MapPin, label: dict.location, value: personal.location[lang] },
   ];
 
   return (
     <section id="contact" className="border-t border-border bg-surface/40 py-24 sm:py-32">
       <div className="container-page">
-        <SectionTitle
-          eyebrow="Contact"
-          title="Let's work together"
-          description="Open to opportunities in Odoo development, backend engineering and DevOps. The fastest way to reach me is by email."
-        />
+        <SectionTitle eyebrow={dict.eyebrow} title={dict.title} description={dict.description} />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <Reveal>
@@ -72,7 +70,7 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <ContactForm />
+            <ContactForm dict={dict.form} />
           </Reveal>
         </div>
       </div>

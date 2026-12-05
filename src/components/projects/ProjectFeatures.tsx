@@ -1,10 +1,11 @@
 import { DetailSection } from "@/components/projects/DetailSection";
 import { featureIcons } from "@/components/projects/icons";
 import type { ProjectFeature } from "@/types";
+import type { Dictionary } from "@/i18n";
 
-export function ProjectFeatures({ features }: { features: ProjectFeature[] }) {
+export function ProjectFeatures({ features, t }: { features: ProjectFeature[]; t: Dictionary["project"] }) {
   return (
-    <DetailSection id="features" eyebrow="Features" title="Key features">
+    <DetailSection id="features" eyebrow={t.features.eyebrow} title={t.features.title}>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((feature) => {
           const Icon = featureIcons[feature.icon];

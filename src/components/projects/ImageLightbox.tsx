@@ -7,8 +7,17 @@ import { useCallback, useEffect, useRef, type KeyboardEvent as ReactKeyboardEven
 import { createPortal } from "react-dom";
 import type { ProjectImage } from "@/types";
 
+export interface LightboxLabels {
+  close: string;
+  previous: string;
+  next: string;
+}
+
 interface ImageLightboxProps {
   images: ProjectImage[];
+  labels: LightboxLabels;
+  /** Display names of screenshot categories (translated). */
+  categoryLabels?: Partial<Record<string, string>>;
   /** Index of the open image, or null when closed. */
   index: number | null;
   onIndexChange: (index: number | null) => void;
@@ -16,7 +25,7 @@ interface ImageLightboxProps {
 
 const isSvg = (src: string) => src.endsWith(".svg");
 
-export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxProps) {
+export function ImageLightbox({ images, labels, categoryLabels, index, onIndexChange }: ImageLightboxProps) {
   const open = index !== null;
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -92,13 +101,13 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
         >
           <div className="flex items-center justify-between gap-4 px-4 py-3 text-sm text-white/80 sm:px-6">
             <span className="font-mono text-xs">
-              {multiple ? `${index + 1} / ${images.length}` : image.category}
+              {multiple ? `${index + 1} / ${images.length}` : image.category && (categoryLabels?.[image.category] ?? image.category)}
             </span>
             <button
               ref={closeRef}
               type="button"
               onClick={close}
-              aria-label="Close image viewer"
+              aria-label={labels.close}
               className="flex size-10 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
             >
               <X className="size-5" />
@@ -132,7 +141,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
                     e.stopPropagation();
                     go(-1);
                   }}
-                  aria-label="Previous image"
+                  aria-label={labels.previous}
                   className="absolute top-1/2 left-2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white sm:left-5"
                 >
                   <ChevronLeft className="size-5" />
@@ -143,7 +152,7 @@ export function ImageLightbox({ images, index, onIndexChange }: ImageLightboxPro
                     e.stopPropagation();
                     go(1);
                   }}
-                  aria-label="Next image"
+                  aria-label={labels.next}
                   className="absolute top-1/2 right-2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white sm:right-5"
                 >
                   <ChevronRight className="size-5" />

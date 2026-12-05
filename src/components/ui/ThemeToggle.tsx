@@ -1,23 +1,33 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
+import { applyTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-const subscribe = () => () => {};
+// The <html> class (set by the inline script in the root layout) is the source of truth.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const getIsDark = () => document.documentElement.classList.contains("dark");
+const getServerIsDark = () => null;
 
-export function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
-  // Avoid a hydration mismatch: the theme is only known on the client.
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
-  const isDark = mounted && resolvedTheme === "dark";
+interface ThemeToggleProps {
+  labels: { toggleTheme: string; toLight: string; toDark: string };
+  className?: string;
+}
+
+export function ThemeToggle({ labels, className }: ThemeToggleProps) {
+  const isDark = useSyncExternalStore(subscribe, getIsDark, getServerIsDark);
+  const mounted = isDark !== null;
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={mounted ? `Switch to ${isDark ? "light" : "dark"} mode` : "Toggle theme"}
+      onClick={() => applyTheme(isDark ? "light" : "dark")}
+      aria-label={mounted ? (isDark ? labels.toLight : labels.toDark) : labels.toggleTheme}
       className={cn(
         "inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-primary/60 hover:text-foreground",
         className,

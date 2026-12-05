@@ -1,11 +1,12 @@
 import type { LucideIcon } from "lucide-react";
+import type { Localized, Resolve } from "@/i18n/config";
 
 export type ProjectCategory = "odoo" | "devops" | "cybersecurity" | "data-science";
 
 /**
  * planned      → not shown anywhere publicly
  * in-progress  → not shown publicly (ready for a future "work in progress" view)
- * published    → listed in the catalogue and gets a /projects/[slug] page
+ * published    → listed in the catalogue and gets a /[lang]/projects/[slug] page
  */
 export type ProjectStatus = "planned" | "in-progress" | "published";
 
@@ -28,10 +29,10 @@ export type FeatureIcon =
   | "document"
   | "search";
 
-export interface ProjectFeature {
+export interface ProjectFeatureSource {
   icon: FeatureIcon;
-  title: string;
-  description?: string;
+  title: Localized;
+  description?: Localized;
 }
 
 export type TechnologyGroup = "languages" | "frameworks" | "databases" | "devops" | "infrastructure" | "other";
@@ -46,47 +47,31 @@ export type ScreenshotCategory =
   | "Deployment"
   | "Source Code";
 
-export interface ProjectImage {
+export interface ProjectImageSource {
   /** Path inside /public, e.g. "/projects/<slug>/screenshots/api.webp". */
   src: string;
-  alt: string;
-  caption?: string;
+  alt: Localized;
+  caption?: Localized;
   category?: ScreenshotCategory;
-  /** Intrinsic size — used for layout and the lightbox. */
+  /** Real pixel size of the file — used for layout and the lightbox. */
   width: number;
   height: number;
 }
 
-export interface ArchitectureComponent {
-  name: string;
-  description: string;
-}
-
-export interface ProjectArchitecture {
+export interface ProjectArchitectureSource {
   /** Leave undefined until a real diagram exists — a placeholder is shown instead. */
-  diagram?: ProjectImage;
-  overview: string;
-  components: ArchitectureComponent[];
+  diagram?: ProjectImageSource;
+  overview: Localized;
+  components: { name: Localized; description: Localized }[];
   /** Ordered description of how components communicate. */
-  dataFlow: string[];
+  dataFlow: Localized<string[]>;
 }
 
-export type ImplementationArea =
-  | "database"
-  | "backend"
-  | "frontend"
-  | "security"
-  | "deployment"
-  | "testing";
+export type ImplementationArea = "database" | "backend" | "frontend" | "security" | "deployment" | "testing";
 
-export interface ImplementationDetail {
-  summary: string;
-  points?: string[];
-}
-
-export interface Challenge {
-  challenge: string;
-  solution: string;
+export interface ImplementationDetailSource {
+  summary: Localized;
+  points?: Localized<string[]>;
 }
 
 export type DocumentationType =
@@ -98,61 +83,71 @@ export type DocumentationType =
   | "Source Code"
   | "Quality Report";
 
-export interface DocumentationLink {
-  title: string;
+export interface DocumentationLinkSource {
+  title: Localized;
   type: DocumentationType;
   /** External URL or a path inside /public for downloadable files. */
   url: string;
-  description?: string;
+  description?: Localized;
 }
 
-export interface Project {
+/** A project as written in src/data/projects.ts: every text has an `en` and a `fr` version. */
+export interface ProjectSource {
   id: string;
   slug: string;
-  title: string;
+  title: Localized;
   /** One-line positioning shown under the title on the detail page. */
-  subtitle: string;
+  subtitle: Localized;
   category: ProjectCategory;
   status: ProjectStatus;
   featured: boolean;
 
-  shortDescription: string;
-  fullDescription: string;
-  problemStatement?: string;
-  solution?: string;
-  objectives?: string[];
-  targetUsers?: string[];
-  businessValue?: string[];
+  shortDescription: Localized;
+  fullDescription: Localized;
+  problemStatement?: Localized;
+  solution?: Localized;
+  objectives?: Localized<string[]>;
+  targetUsers?: Localized<string[]>;
+  businessValue?: Localized<string[]>;
 
-  features: ProjectFeature[];
+  features: ProjectFeatureSource[];
   technologies: Partial<Record<TechnologyGroup, string[]>>;
-  /** Key technologies shown on the card. Defaults to the first technologies listed. */
+  /** Key technologies shown on cards and in the header. Defaults to the first technologies listed. */
   tags?: string[];
-  architecture?: ProjectArchitecture;
-  screenshots?: ProjectImage[];
-  implementation?: Partial<Record<ImplementationArea, ImplementationDetail>>;
+  architecture?: ProjectArchitectureSource;
+  screenshots?: ProjectImageSource[];
+  implementation?: Partial<Record<ImplementationArea, ImplementationDetailSource>>;
 
   /** Leave empty until real information exists — empty sections are hidden. */
-  challenges?: Challenge[];
-  results?: string[];
-  lessonsLearned?: string[];
-  futureImprovements?: string[];
-  documentation?: DocumentationLink[];
+  challenges?: { challenge: Localized; solution: Localized }[];
+  results?: Localized<string[]>;
+  lessonsLearned?: Localized<string[]>;
+  futureImprovements?: Localized<string[]>;
+  documentation?: DocumentationLinkSource[];
 
   /** Empty string = button hidden. Never put placeholder URLs here. */
   githubUrl: string;
   demoUrl: string;
   /** Undefined = neutral generated cover. */
-  coverImage?: ProjectImage;
+  coverImage?: ProjectImageSource;
   /** "YYYY-MM" */
   startDate?: string;
   endDate?: string;
 }
 
-export interface DevelopmentArea {
+/** A project in one language — what components receive. */
+export type Project = Resolve<ProjectSource>;
+export type ProjectFeature = Project["features"][number];
+export type ProjectImage = Resolve<ProjectImageSource>;
+export type ProjectArchitecture = Resolve<ProjectArchitectureSource>;
+export type Challenge = NonNullable<Project["challenges"]>[number];
+export type DocumentationLink = Resolve<DocumentationLinkSource>;
+
+export interface DevelopmentAreaSource {
   category: ProjectCategory;
-  title: string;
-  description: string;
+  title: Localized;
+  description: Localized;
   icon: LucideIcon;
   focus: string[];
 }
+export type DevelopmentArea = Resolve<DevelopmentAreaSource>;

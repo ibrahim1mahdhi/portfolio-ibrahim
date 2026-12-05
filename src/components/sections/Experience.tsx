@@ -2,20 +2,20 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { experiences } from "@/data/experience";
+import { localize, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
 import { cn } from "@/lib/utils";
 
-export function Experience() {
+export function Experience({ lang, dict }: { lang: Locale; dict: Dictionary["experience"] }) {
+  const items = localize(experiences, lang);
+
   return (
     <section id="experience" className="border-y border-border bg-surface/40 py-24 sm:py-32">
       <div className="container-page">
-        <SectionTitle
-          eyebrow="Experience"
-          title="Where I've worked"
-          description="From telecom networks to backend platforms and ERP development."
-        />
+        <SectionTitle eyebrow={dict.eyebrow} title={dict.title} description={dict.description} />
 
         <ol className="relative space-y-12 border-l border-border pl-8 sm:pl-10">
-          {experiences.map((exp, i) => (
+          {items.map((exp, i) => (
             <Reveal as="li" key={exp.id} delay={i * 0.05} className="relative">
               <span
                 aria-hidden="true"
@@ -43,7 +43,7 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
-                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={dict.technologies}>
                     {exp.technologies.map((t) => (
                       <li key={t}>
                         <Badge>{t}</Badge>

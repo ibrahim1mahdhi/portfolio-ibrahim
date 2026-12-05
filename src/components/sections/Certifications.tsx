@@ -2,12 +2,13 @@ import { BadgeCheck, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { certifications } from "@/data/certifications";
+import type { Dictionary } from "@/i18n";
 
-export function Certifications() {
+export function Certifications({ dict }: { dict: Dictionary["certifications"] }) {
   return (
     <section id="certifications" className="pb-24 sm:pb-32">
       <div className="container-page">
-        <SectionTitle eyebrow="Certifications" title="Certifications" className="mb-8" />
+        <SectionTitle eyebrow={dict.eyebrow} title={dict.title} className="mb-8" />
 
         <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert, i) => (
@@ -23,7 +24,7 @@ export function Certifications() {
                     rel="noopener noreferrer"
                     className="mt-2 inline-flex items-center gap-1 text-xs text-primary hover:text-primary-hover"
                   >
-                    Verify <ExternalLink className="size-3" />
+                    {dict.verify} <ExternalLink className="size-3" />
                   </a>
                 )}
               </div>

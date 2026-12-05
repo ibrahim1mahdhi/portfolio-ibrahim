@@ -1,4 +1,3 @@
-import { statusLabels } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import type { ProjectStatus } from "@/types";
 
@@ -14,17 +13,23 @@ const dots: Record<ProjectStatus, string> = {
   planned: "bg-subtle",
 };
 
-export function StatusBadge({ status, className }: { status: ProjectStatus; className?: string }) {
+interface StatusBadgeProps {
+  status: ProjectStatus;
+  label: string;
+  className?: string;
+}
+
+export function StatusBadge({ status, label, className }: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
         styles[status],
         className,
       )}
     >
       <span aria-hidden="true" className={cn("size-1.5 rounded-full", dots[status])} />
-      {statusLabels[status]}
+      {label}
     </span>
   );
 }

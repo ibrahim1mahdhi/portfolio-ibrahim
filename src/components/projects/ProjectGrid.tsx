@@ -1,10 +1,19 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import type { ReactNode } from "react";
+import { ProjectCard, type CardLabels } from "@/components/projects/ProjectCard";
+import type { Locale } from "@/i18n/config";
 import type { Project } from "@/types";
 
-export function ProjectGrid({ projects, footer }: { projects: Project[]; footer?: React.ReactNode }) {
+interface ProjectGridProps {
+  projects: Project[];
+  lang: Locale;
+  labels: CardLabels;
+  footer?: ReactNode;
+}
+
+export function ProjectGrid({ projects, lang, labels, footer }: ProjectGridProps) {
   const reduce = useReducedMotion();
 
   return (
@@ -19,7 +28,7 @@ export function ProjectGrid({ projects, footer }: { projects: Project[]; footer?
             exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.25 }}
           >
-            <ProjectCard project={project} />
+            <ProjectCard project={project} lang={lang} labels={labels} />
           </motion.li>
         ))}
         {footer && (

@@ -2,15 +2,19 @@ import { GraduationCap } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { education } from "@/data/education";
+import { localize, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
 
-export function Education() {
+export function Education({ lang, dict }: { lang: Locale; dict: Dictionary["education"] }) {
+  const items = localize(education, lang);
+
   return (
     <section id="education" className="py-24 sm:py-32">
       <div className="container-page">
-        <SectionTitle eyebrow="Education" title="Academic background" />
+        <SectionTitle eyebrow={dict.eyebrow} title={dict.title} />
 
         <ol className="grid gap-4 md:grid-cols-3">
-          {education.map((item, i) => (
+          {items.map((item, i) => (
             <Reveal
               as="li"
               key={item.id}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/utils";
 
 interface DetailSectionProps {
@@ -13,9 +14,7 @@ interface DetailSectionProps {
 export function DetailSection({ id, eyebrow, title, children, className }: DetailSectionProps) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={cn("scroll-mt-24 border-t border-border py-16", className)}>
-      <p className="mb-2 font-mono text-xs font-medium tracking-widest text-primary uppercase">
-        <span className="text-accent">{"//"}</span> {eyebrow}
-      </p>
+      <Eyebrow className="mb-3">{eyebrow}</Eyebrow>
       <h2 id={`${id}-title`} className="mb-8 text-2xl font-semibold tracking-tight sm:text-3xl">
         {title}
       </h2>

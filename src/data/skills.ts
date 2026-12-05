@@ -8,48 +8,48 @@ import {
   Server,
   ShieldCheck,
 } from "lucide-react";
-import type { SkillCategory } from "@/types";
+import type { SkillCategorySource } from "@/types";
 
-export const skillCategories: SkillCategory[] = [
+export const skillCategories: SkillCategorySource[] = [
   {
     id: "programming",
-    title: "Programming",
+    title: { en: "Programming", fr: "Programmation" },
     icon: Code2,
     skills: ["Python", "Java", "PHP", "C", "SQL", "JavaScript", "TypeScript"],
   },
   {
     id: "erp",
-    title: "ERP",
+    title: { en: "ERP", fr: "ERP" },
     icon: Boxes,
     skills: ["Odoo 19", "Python ORM", "XML", "OWL", "QWeb", "PostgreSQL"],
   },
   {
     id: "backend",
-    title: "Backend",
+    title: { en: "Backend", fr: "Backend" },
     icon: Server,
     skills: ["FastAPI", "Node.js", "Express.js", "REST APIs", "JWT", "Socket.IO", "Prisma"],
   },
   {
     id: "frontend",
-    title: "Frontend",
+    title: { en: "Frontend", fr: "Frontend" },
     icon: LayoutTemplate,
     skills: ["React.js", "Angular", "HTML", "CSS", "Tailwind CSS", "Bootstrap"],
   },
   {
     id: "devops",
-    title: "DevOps & Cloud",
+    title: { en: "DevOps & Cloud", fr: "DevOps & Cloud" },
     icon: Cloud,
     skills: ["Docker", "Git", "GitHub Actions", "Linux", "Oracle Cloud Infrastructure"],
   },
   {
     id: "databases",
-    title: "Databases",
+    title: { en: "Databases", fr: "Bases de données" },
     icon: Database,
     skills: ["PostgreSQL", "MySQL", "Firebase", "Supabase"],
   },
   {
     id: "ai",
-    title: "AI & Data Science",
+    title: { en: "AI & Data Science", fr: "IA & Data Science" },
     icon: BrainCircuit,
     skills: [
       "Machine Learning",
@@ -66,7 +66,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "security",
-    title: "Cybersecurity & Networking",
+    title: { en: "Cybersecurity & Networking", fr: "Cybersécurité & Réseaux" },
     icon: ShieldCheck,
     skills: [
       "Wireshark",
@@ -77,7 +77,7 @@ export const skillCategories: SkillCategory[] = [
       "STP",
       "OSPF",
       "BGP",
-      "Network diagnostics",
+      { en: "Network diagnostics", fr: "Diagnostic réseau" },
     ],
   },
 ];

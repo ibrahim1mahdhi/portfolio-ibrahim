@@ -3,18 +3,29 @@
 import { ImageOff, Maximize2 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { ImageLightbox } from "@/components/projects/ImageLightbox";
+import { ImageLightbox, type LightboxLabels } from "@/components/projects/ImageLightbox";
 import type { ProjectImage } from "@/types";
 
-export function ScreenshotGallery({ screenshots }: { screenshots: ProjectImage[] }) {
+interface ScreenshotGalleryProps {
+  screenshots: ProjectImage[];
+  labels: {
+    soonTitle: string;
+    soonText: string;
+    open: string;
+    categories: Partial<Record<string, string>>;
+    lightbox: LightboxLabels;
+  };
+}
+
+export function ScreenshotGallery({ screenshots, labels }: ScreenshotGalleryProps) {
   const [index, setIndex] = useState<number | null>(null);
 
   if (screenshots.length === 0) {
     return (
       <div className="flex flex-col items-center rounded-xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center">
         <ImageOff className="size-6 text-subtle" aria-hidden="true" />
-        <p className="mt-4 font-medium">Screenshots coming soon</p>
-        <p className="mt-1 text-sm text-muted">Real screenshots will be added as the project progresses.</p>
+        <p className="mt-4 font-medium">{labels.soonTitle}</p>
+        <p className="mt-1 text-sm text-muted">{labels.soonText}</p>
       </div>
     );
   }
@@ -28,7 +39,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: ProjectImage[]
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Open screenshot: ${shot.caption ?? shot.alt}`}
+                aria-label={`${labels.open}: ${shot.caption ?? shot.alt}`}
                 className="relative block aspect-[16/9] w-full overflow-hidden bg-surface-2"
               >
                 <Image
@@ -47,7 +58,7 @@ export function ScreenshotGallery({ screenshots }: { screenshots: ProjectImage[]
               {(shot.caption || shot.category) && (
                 <figcaption className="border-t border-border px-4 py-3">
                   {shot.category && (
-                    <span className="font-mono text-[11px] tracking-wider text-accent uppercase">{shot.category}</span>
+                    <span className="font-mono text-[11px] tracking-wider text-accent uppercase">{labels.categories[shot.category] ?? shot.category}</span>
                   )}
                   {shot.caption && <p className="mt-1 text-sm leading-relaxed text-muted">{shot.caption}</p>}
                 </figcaption>
@@ -56,7 +67,13 @@ export function ScreenshotGallery({ screenshots }: { screenshots: ProjectImage[]
           </li>
         ))}
       </ul>
-      <ImageLightbox images={screenshots} index={index} onIndexChange={setIndex} />
+      <ImageLightbox
+        images={screenshots}
+        labels={labels.lightbox}
+        categoryLabels={labels.categories}
+        index={index}
+        onIndexChange={setIndex}
+      />
     </>
   );
 }

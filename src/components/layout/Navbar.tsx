@@ -5,16 +5,23 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { navItems, personal } from "@/data/personal";
+import { personal, sectionIds } from "@/data/personal";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
 import { cn } from "@/lib/utils";
 
-const sectionIds = navItems.map((item) => item.id);
+interface NavbarProps {
+  lang: Locale;
+  dict: Dictionary["nav"];
+}
 
-export function Navbar() {
+export function Navbar({ lang, dict }: NavbarProps) {
   const pathname = usePathname();
-  const onHome = pathname === "/";
+  const onHome = pathname === `/${lang}`;
+  const onProjects = pathname.startsWith(`/${lang}/projects`);
   const active = useActiveSection(sectionIds);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -34,8 +41,7 @@ export function Navbar() {
   }, [open]);
 
   // On sub-pages, section links point back to the home page anchors.
-  const hrefFor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
-  const onProjects = pathname.startsWith("/projects");
+  const hrefFor = (id: string) => (onHome ? `#${id}` : `/${lang}#${id}`);
   const isItemActive = (id: string) => (onHome ? active === id : onProjects && id === "projects");
 
   return (
@@ -49,7 +55,7 @@ export function Navbar() {
             : "border-transparent bg-transparent",
       )}
     >
-      <nav aria-label="Main" className="container-page flex h-16 items-center justify-between">
+      <nav aria-label={dict.main} className="container-page flex h-16 items-center justify-between gap-4">
         <Link href={hrefFor("home")} className="group flex items-center gap-2 font-mono text-sm font-semibold">
           <span className="flex size-8 items-center justify-center rounded-md border border-border-strong bg-surface text-primary transition-colors group-hover:border-primary">
             IM
@@ -58,19 +64,19 @@ export function Navbar() {
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => {
-            const isActive = isItemActive(item.id);
+          {sectionIds.map((id) => {
+            const isActive = isItemActive(id);
             return (
-              <li key={item.id}>
+              <li key={id}>
                 <Link
-                  href={hrefFor(item.id)}
+                  href={hrefFor(id)}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
                     "relative rounded-md px-3 py-2 text-sm transition-colors",
                     isActive ? "text-foreground" : "text-muted hover:text-foreground",
                   )}
                 >
-                  {item.label}
+                  {dict[id]}
                   {isActive && (
                     <motion.span
                       layoutId="nav-indicator"
@@ -85,14 +91,15 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <LanguageSwitcher lang={lang} label={dict.language} />
+          <ThemeToggle labels={dict} />
           <button
             type="button"
             className="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted hover:text-foreground lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? dict.closeMenu : dict.openMenu}
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -110,12 +117,12 @@ export function Navbar() {
             className="overflow-hidden border-t border-border lg:hidden"
           >
             <ul className="container-page flex flex-col py-3">
-              {navItems.map((item) => {
-                const isActive = isItemActive(item.id);
+              {sectionIds.map((id) => {
+                const isActive = isItemActive(id);
                 return (
-                  <li key={item.id}>
+                  <li key={id}>
                     <Link
-                      href={hrefFor(item.id)}
+                      href={hrefFor(id)}
                       onClick={() => setOpen(false)}
                       className={cn(
                         "flex items-center gap-3 rounded-md px-2 py-3 text-sm",
@@ -123,7 +130,7 @@ export function Navbar() {
                       )}
                     >
                       <span className={cn("h-px w-3", isActive ? "bg-primary" : "bg-border-strong")} />
-                      {item.label}
+                      {dict[id]}
                     </Link>
                   </li>
                 );

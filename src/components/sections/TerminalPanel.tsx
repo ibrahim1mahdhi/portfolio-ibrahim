@@ -28,7 +28,7 @@ const lines: Line[] = [
   { content: <span className="text-[#e0af68]">On branch main — new projects in progress</span> },
 ];
 
-export function TerminalPanel() {
+export function TerminalPanel({ label }: { label: string }) {
   const reduce = useReducedMotion();
 
   return (
@@ -36,7 +36,7 @@ export function TerminalPanel() {
       <div aria-hidden="true" className="absolute -inset-px rounded-2xl bg-gradient-to-b from-primary/40 via-border to-transparent" />
       <div
         role="img"
-        aria-label="Terminal window showing Ibrahim's profile: Odoo developer at SOFTIFI, focused on ERP, backend and DevOps."
+        aria-label={label}
         className="relative overflow-hidden rounded-2xl bg-[#0a0f1c] shadow-2xl shadow-black/30"
       >
         <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">

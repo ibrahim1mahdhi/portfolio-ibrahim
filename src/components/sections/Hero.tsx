@@ -6,8 +6,16 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { TerminalPanel } from "@/components/sections/TerminalPanel";
 import { activeSocials, personal } from "@/data/personal";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
 
-export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
+interface HeroProps {
+  lang: Locale;
+  dict: Dictionary["hero"];
+  cvAvailable: boolean;
+}
+
+export function Hero({ lang, dict, cvAvailable }: HeroProps) {
   const reduce = useReducedMotion();
   const fade = (delay: number) =>
     reduce
@@ -39,24 +47,24 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-accent" />
             </span>
-            Odoo Developer at SOFTIFI
+            {dict.badge}
           </motion.p>
 
           <motion.h1 {...fade(0.05)} className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Hi, I&apos;m <span className="text-primary">{personal.name}</span>.
+            {dict.greeting} <span className="text-primary">{personal.name}</span>.
           </motion.h1>
 
           <motion.p {...fade(0.1)} className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/90 sm:text-xl">
-            {personal.headline}
+            {personal.headline[lang]}
           </motion.p>
 
           <motion.p {...fade(0.15)} className="mt-4 max-w-xl leading-relaxed text-muted">
-            {personal.description}
+            {personal.description[lang]}
           </motion.p>
 
           <motion.div {...fade(0.2)} className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="#projects">
-              View My Projects <ArrowRight />
+              {dict.viewProjects} <ArrowRight />
             </ButtonLink>
             {cvAvailable && (
               <a
@@ -64,17 +72,17 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
                 download
                 className="inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-surface px-5 text-sm font-medium transition-colors hover:border-primary/60 hover:text-primary [&_svg]:size-4"
               >
-                <Download /> Download CV
+                <Download /> {dict.downloadCv}
               </a>
             )}
             <ButtonLink href="#contact" variant={cvAvailable ? "ghost" : "secondary"}>
-              <Mail /> Contact Me
+              <Mail /> {dict.contactMe}
             </ButtonLink>
           </motion.div>
 
           <motion.div {...fade(0.25)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
             <span className="inline-flex items-center gap-2">
-              <MapPin className="size-4 text-subtle" /> {personal.location}
+              <MapPin className="size-4 text-subtle" /> {personal.location[lang]}
             </span>
             {activeSocials.map((social) => (
               <a
@@ -95,7 +103,7 @@ export function Hero({ cvAvailable }: { cvAvailable: boolean }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
         >
-          <TerminalPanel />
+          <TerminalPanel label={dict.terminalLabel} />
         </motion.div>
       </div>
     </section>

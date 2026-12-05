@@ -57,9 +57,13 @@
 
 /* ───────────── Base ───────────── */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   color-scheme: light;
+}
+
+/* Smooth scrolling for in-page link clicks only; loading /fr#contact jumps straight to the anchor. */
+html:focus-within {
+  scroll-behavior: smooth;
 }
 
 html.dark {
@@ -84,7 +88,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within {
     scroll-behavior: auto;
   }
 }

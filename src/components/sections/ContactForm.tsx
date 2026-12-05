@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { personal } from "@/data/personal";
+import { fill, type Dictionary } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 
 type Fields = { name: string; email: string; subject: string; message: string };
@@ -18,12 +19,14 @@ type Status =
 const empty: Fields = { name: "", email: "", subject: "", message: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validate(f: Fields): Errors {
+type FormDict = Dictionary["contact"]["form"];
+
+function validate(f: Fields, t: FormDict["errors"]): Errors {
   const errors: Errors = {};
-  if (f.name.trim().length < 2) errors.name = "Please enter your name.";
-  if (!EMAIL_RE.test(f.email.trim())) errors.email = "Please enter a valid email address.";
-  if (f.subject.trim().length < 3) errors.subject = "Please add a short subject.";
-  if (f.message.trim().length < 20) errors.message = "Your message should be at least 20 characters.";
+  if (f.name.trim().length < 2) errors.name = t.name;
+  if (!EMAIL_RE.test(f.email.trim())) errors.email = t.email;
+  if (f.subject.trim().length < 3) errors.subject = t.subject;
+  if (f.message.trim().length < 20) errors.message = t.message;
   return errors;
 }
 
@@ -32,7 +35,7 @@ function buildMailto(f: Fields) {
   return `mailto:${personal.email}?subject=${encodeURIComponent(f.subject.trim())}&body=${encodeURIComponent(body)}`;
 }
 
-export function ContactForm() {
+export function ContactForm({ dict }: { dict: FormDict }) {
   const id = useId();
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
@@ -45,7 +48,7 @@ export function ContactForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const found = validate(fields);
+    const found = validate(fields, dict.errors);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       const first = Object.keys(found)[0];
@@ -72,7 +75,7 @@ export function ContactForm() {
     } catch {
       setStatus({
         kind: "error",
-        message: `Your message could not be sent. Please try again or email me directly at ${personal.email}.`,
+        message: fill(dict.failure, { email: personal.email }),
       });
     }
   }
@@ -80,7 +83,7 @@ export function ContactForm() {
   return (
     <form noValidate onSubmit={onSubmit} className="rounded-xl border border-border bg-surface p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id={`${id}-name`} label="Name" error={errors.name}>
+        <Field id={`${id}-name`} label={dict.name} error={errors.name}>
           <input
             id={`${id}-name`}
             name="name"
@@ -92,7 +95,7 @@ export function ContactForm() {
             className={inputClass(!!errors.name)}
           />
         </Field>
-        <Field id={`${id}-email`} label="Email" error={errors.email}>
+        <Field id={`${id}-email`} label={dict.email} error={errors.email}>
           <input
             id={`${id}-email`}
             name="email"
@@ -105,7 +108,7 @@ export function ContactForm() {
             className={inputClass(!!errors.email)}
           />
         </Field>
-        <Field id={`${id}-subject`} label="Subject" error={errors.subject} className="sm:col-span-2">
+        <Field id={`${id}-subject`} label={dict.subject} error={errors.subject} className="sm:col-span-2">
           <input
             id={`${id}-subject`}
             name="subject"
@@ -116,7 +119,7 @@ export function ContactForm() {
             className={inputClass(!!errors.subject)}
           />
         </Field>
-        <Field id={`${id}-message`} label="Message" error={errors.message} className="sm:col-span-2">
+        <Field id={`${id}-message`} label={dict.message} error={errors.message} className="sm:col-span-2">
           <textarea
             id={`${id}-message`}
             name="message"
@@ -133,15 +136,15 @@ export function ContactForm() {
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Button type="submit" disabled={status.kind === "sending"}>
           {status.kind === "sending" ? <Loader2 className="animate-spin" /> : <Send />}
-          {status.kind === "sending" ? "Sending…" : "Send message"}
+          {status.kind === "sending" ? dict.sending : dict.send}
         </Button>
-        <p className="text-xs text-subtle">All fields are required.</p>
+        <p className="text-xs text-subtle">{dict.required}</p>
       </div>
 
       <div aria-live="polite" className="empty:hidden mt-6">
         {status.kind === "sent" && (
           <Notice tone="success" icon={<CheckCircle2 />}>
-            Thanks — your message has been sent. I&apos;ll get back to you soon.
+            {dict.success}
           </Notice>
         )}
         {status.kind === "error" && (
@@ -151,12 +154,9 @@ export function ContactForm() {
         )}
         {status.kind === "no-backend" && (
           <Notice tone="info" icon={<Mail />}>
-            <p>
-              Your message looks good. Direct sending from this site isn&apos;t enabled yet, so it hasn&apos;t been sent.
-              Open it in your email app to send it to {personal.email}.
-            </p>
+            <p>{fill(dict.noBackend, { email: personal.email })}</p>
             <a href={status.mailto} className={buttonClasses({ variant: "secondary", size: "sm", className: "mt-3" })}>
-              <Mail /> Open in email app
+              <Mail /> {dict.openEmail}
             </a>
           </Notice>
         )}

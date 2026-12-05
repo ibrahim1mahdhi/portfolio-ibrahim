@@ -1,19 +1,19 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { skillCategories } from "@/data/skills";
+import { localize, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n";
 
-export function Skills() {
+export function Skills({ lang, dict }: { lang: Locale; dict: Dictionary["skills"] }) {
+  const categories = localize(skillCategories, lang);
+
   return (
     <section id="skills" className="py-24 sm:py-32">
       <div className="container-page">
-        <SectionTitle
-          eyebrow="Skills"
-          title="Technical toolkit"
-          description="Languages, frameworks and tools I work with, grouped by domain."
-        />
+        <SectionTitle eyebrow={dict.eyebrow} title={dict.title} description={dict.description} />
 
         <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
-          {skillCategories.map((category, i) => (
+          {categories.map((category, i) => (
             <Reveal key={category.id} delay={(i % 2) * 0.05} className="group bg-surface p-6 sm:p-7">
               <div className="flex items-center gap-3">
                 <span className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface-2 text-primary transition-colors group-hover:border-primary/50">

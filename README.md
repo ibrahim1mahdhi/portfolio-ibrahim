@@ -1,6 +1,6 @@
 # Ibrahim Mahdhi — Portfolio
 
-Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion and Lucide icons. Fully static — no backend required.
+Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion and Lucide icons. Bilingual (English / French) and fully static — no backend required.
 
 ## Getting started
 
@@ -15,18 +15,20 @@ npm run lint
 
 ```
 src/
-  app/                    layout, home page, 404, /projects, /projects/[slug], OG image, icon, robots, sitemap
+  app/[lang]/             root layout, home page, 404, /projects, /projects/[slug], OG image (per language)
+  app/                    icon, robots, sitemap, global CSS
+  proxy.ts                redirects / to /en or /fr (browser language or saved choice)
+  i18n/                   locales config, EN/FR dictionaries, helpers
   components/
     layout/               Navbar, Footer
     sections/             Hero, About, Experience, Skills, Projects, Education, Certifications, Contact
     projects/             catalogue (cards, filters, search) and detail-page sections, lightbox
     ui/                   Button, SectionTitle, ThemeToggle, Badge, Reveal, SocialIcon
-    providers/            ThemeProvider (next-themes)
-  data/                   ← all editable content lives here
+  data/                   ← all editable content lives here, texts as { en, fr }
     personal.ts           name, contact info, socials, CV path, contact form endpoint
     experience.ts  skills.ts  education.ts  certifications.ts
     projects.ts           project catalogue + "Areas of Development"
-  lib/                    helpers (published-project filter, CV detection)
+  lib/                    helpers (published projects, CV detection, theme)
   hooks/                  useActiveSection (navbar indicator)
   types/                  shared TypeScript types
 public/
@@ -49,7 +51,7 @@ public/
 All projects live in `src/data/projects.ts` (types in `src/types/project.ts`), with their images in `public/projects/<slug>/`.
 
 - `planned` / `in-progress` → hidden everywhere, detail URL returns 404
-- `published` → listed on the home page and in `/projects` (search + category filters), with a full detail page at `/projects/<slug>`
+- `published` → listed on the home page and in `/[lang]/projects` (search + category filters), with a full detail page at `/[lang]/projects/<slug>`
 
 Step-by-step guide (creating an entry, cover image, screenshots, architecture diagram, links, documentation, publishing): **[docs/ADDING_NEW_PROJECTS.md](docs/ADDING_NEW_PROJECTS.md)**.
 

@@ -1,6 +1,7 @@
 import { Lightbulb, Target, TrendingUp, TriangleAlert, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { BulletList, DetailSection } from "@/components/projects/DetailSection";
+import type { Dictionary } from "@/i18n";
 import type { Project } from "@/types";
 
 function Block({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
@@ -15,22 +16,22 @@ function Block({ icon, title, children }: { icon: ReactNode; title: string; chil
   );
 }
 
-export function ProjectOverview({ project }: { project: Project }) {
+export function ProjectOverview({ project, t }: { project: Project; t: Dictionary["project"] }) {
   const { problemStatement, solution, objectives, targetUsers, businessValue } = project;
 
   return (
-    <DetailSection id="overview" eyebrow="Overview" title="Project overview">
+    <DetailSection id="overview" eyebrow={t.overview.eyebrow} title={t.overview.title}>
       <p className="max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{project.fullDescription}</p>
 
       {(problemStatement || solution) && (
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {problemStatement && (
-            <Block icon={<TriangleAlert />} title="Problem statement">
+            <Block icon={<TriangleAlert />} title={t.problem}>
               <p className="text-sm leading-relaxed text-muted">{problemStatement}</p>
             </Block>
           )}
           {solution && (
-            <Block icon={<Lightbulb />} title="Proposed solution">
+            <Block icon={<Lightbulb />} title={t.solution}>
               <p className="text-sm leading-relaxed text-muted">{solution}</p>
             </Block>
           )}
@@ -40,17 +41,17 @@ export function ProjectOverview({ project }: { project: Project }) {
       {(objectives?.length || targetUsers?.length || businessValue?.length) && (
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {objectives && objectives.length > 0 && (
-            <Block icon={<Target />} title="Main objectives">
+            <Block icon={<Target />} title={t.objectives}>
               <BulletList items={objectives} />
             </Block>
           )}
           {targetUsers && targetUsers.length > 0 && (
-            <Block icon={<Users />} title="Target users">
+            <Block icon={<Users />} title={t.targetUsers}>
               <BulletList items={targetUsers} />
             </Block>
           )}
           {businessValue && businessValue.length > 0 && (
-            <Block icon={<TrendingUp />} title="Business value">
+            <Block icon={<TrendingUp />} title={t.businessValue}>
               <BulletList items={businessValue} />
             </Block>
           )}

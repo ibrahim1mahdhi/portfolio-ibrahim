@@ -1,19 +1,26 @@
 import { Network } from "lucide-react";
 import { DetailSection } from "@/components/projects/DetailSection";
 import { ZoomableImage } from "@/components/projects/ZoomableImage";
+import type { Dictionary } from "@/i18n";
 import type { ProjectArchitecture } from "@/types";
 
-export function ArchitectureSection({ architecture }: { architecture: ProjectArchitecture }) {
+interface ArchitectureSectionProps {
+  architecture: ProjectArchitecture;
+  t: Dictionary["project"];
+  lightbox: Dictionary["lightbox"];
+}
+
+export function ArchitectureSection({ architecture, t, lightbox }: ArchitectureSectionProps) {
   return (
-    <DetailSection id="architecture" eyebrow="Architecture" title="System architecture">
+    <DetailSection id="architecture" eyebrow={t.architecture.eyebrow} title={t.architecture.title}>
       <p className="mb-8 max-w-3xl leading-relaxed text-muted">{architecture.overview}</p>
 
       {architecture.diagram ? (
-        <ZoomableImage image={architecture.diagram} />
+        <ZoomableImage image={architecture.diagram} zoomLabel={t.zoom} lightboxLabels={lightbox} />
       ) : (
         <div className="bg-grid flex flex-col items-center rounded-xl border border-dashed border-border-strong px-6 py-16 text-center">
           <Network className="size-6 text-subtle" aria-hidden="true" />
-          <p className="mt-4 font-medium">Architecture diagram coming soon</p>
+          <p className="mt-4 font-medium">{t.diagramSoon}</p>
         </div>
       )}
 
@@ -21,7 +28,7 @@ export function ArchitectureSection({ architecture }: { architecture: ProjectArc
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           {architecture.components.length > 0 && (
             <div>
-              <h3 className="font-medium">Components</h3>
+              <h3 className="font-medium">{t.components}</h3>
               <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
                 {architecture.components.map((c) => (
                   <div key={c.name} className="p-4">
@@ -34,7 +41,7 @@ export function ArchitectureSection({ architecture }: { architecture: ProjectArc
           )}
           {architecture.dataFlow.length > 0 && (
             <div>
-              <h3 className="font-medium">How the components communicate</h3>
+              <h3 className="font-medium">{t.communication}</h3>
               <ol className="mt-4 space-y-4">
                 {architecture.dataFlow.map((step, i) => (
                   <li key={step} className="flex gap-4 text-sm leading-relaxed text-muted">

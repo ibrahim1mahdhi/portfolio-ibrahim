@@ -1,12 +1,13 @@
 import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { DetailSection } from "@/components/projects/DetailSection";
+import type { Dictionary } from "@/i18n";
 import type { DocumentationLink } from "@/types";
 
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 
-export function DocumentationSection({ documents }: { documents: DocumentationLink[] }) {
+export function DocumentationSection({ documents, t }: { documents: DocumentationLink[]; t: Dictionary["project"] }) {
   return (
-    <DetailSection id="documentation" eyebrow="Docs" title="Documentation">
+    <DetailSection id="documentation" eyebrow={t.documentation.eyebrow} title={t.documentation.title}>
       <ul className="grid gap-4 sm:grid-cols-2">
         {documents.map((doc) => {
           const external = isExternal(doc.url);
@@ -21,7 +22,7 @@ export function DocumentationSection({ documents }: { documents: DocumentationLi
                   <FileText className="size-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="font-mono text-[11px] tracking-wider text-accent uppercase">{doc.type}</span>
+                  <span className="font-mono text-[11px] tracking-wider text-accent uppercase">{t.docTypes[doc.type]}</span>
                   <span className="mt-1 flex items-center gap-1.5 font-medium">
                     {doc.title}
                     {external ? (
@@ -32,7 +33,7 @@ export function DocumentationSection({ documents }: { documents: DocumentationLi
                   </span>
                   {doc.description && <span className="mt-1 block text-sm text-muted">{doc.description}</span>}
                 </span>
-                {external && <span className="sr-only">(opens in a new tab)</span>}
+                {external && <span className="sr-only">{t.opensNewTab}</span>}
               </a>
             </li>
           );

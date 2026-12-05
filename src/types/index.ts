@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { Localized, Resolve } from "@/i18n/config";
 
 export type SocialPlatform = "github" | "linkedin";
 
@@ -9,13 +10,13 @@ export interface SocialLink {
   url: string;
 }
 
-export interface PersonalInfo {
+export interface PersonalInfoSource {
   name: string;
   firstName: string;
-  title: string;
-  headline: string;
-  description: string;
-  location: string;
+  title: Localized;
+  headline: Localized;
+  description: Localized;
+  location: Localized;
   email: string;
   phone: string;
   /** Public path of the CV inside /public. The button only appears if the file exists. */
@@ -28,39 +29,40 @@ export interface PersonalInfo {
   contactFormEndpoint: string;
   siteUrl: string;
 }
+export type PersonalInfo = Resolve<PersonalInfoSource>;
 
-export interface NavItem {
-  id: string;
-  label: string;
-}
+/** Section anchors; labels come from the dictionary (nav.<id>). */
+export type SectionId = "home" | "about" | "experience" | "skills" | "projects" | "education" | "contact";
 
-export interface Experience {
+export interface ExperienceSource {
   id: string;
   company: string;
-  role: string;
-  type: "Full-time" | "Internship";
-  location: string;
-  period: string;
+  role: Localized;
+  type: Localized;
+  location: Localized;
+  period: Localized;
   current?: boolean;
-  responsibilities: string[];
+  responsibilities: Localized<string[]>;
   technologies: string[];
 }
+export type Experience = Resolve<ExperienceSource>;
 
-export interface SkillCategory {
+export interface SkillCategorySource {
   id: string;
-  title: string;
+  title: Localized;
   icon: LucideIcon;
-  skills: string[];
+  skills: (string | Localized)[];
 }
+export type SkillCategory = Resolve<SkillCategorySource>;
 
-export interface Education {
+export interface EducationSource {
   id: string;
-  degree: string;
-  institution: string;
+  degree: Localized;
+  institution: Localized;
   shortName: string;
   period: string;
-  description?: string;
 }
+export type Education = Resolve<EducationSource>;
 
 export interface Certification {
   id: string;

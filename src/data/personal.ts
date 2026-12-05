@@ -1,14 +1,21 @@
-import type { NavItem, PersonalInfo } from "@/types";
+import type { PersonalInfoSource, SectionId } from "@/types";
 
-export const personal: PersonalInfo = {
+export const personal: PersonalInfoSource = {
   name: "Ibrahim Mahdhi",
   firstName: "Ibrahim",
-  title: "Software Engineer | Odoo Developer | Backend Developer | DevOps & AI Enthusiast",
-  headline:
-    "Software Engineer specializing in Odoo Development, Backend Engineering and modern software technologies.",
-  description:
-    "I build scalable business applications, ERP solutions and backend systems. Passionate about software engineering, DevOps, cybersecurity and data-driven technologies.",
-  location: "Tunisia",
+  title: {
+    en: "Software Engineer | Odoo Developer | Backend Developer | DevOps & AI Enthusiast",
+    fr: "Ingénieur logiciel | Développeur Odoo | Développeur backend | Passionné de DevOps & d'IA",
+  },
+  headline: {
+    en: "Software Engineer specializing in Odoo Development, Backend Engineering and modern software technologies.",
+    fr: "Ingénieur logiciel spécialisé en développement Odoo, en ingénierie backend et dans les technologies logicielles modernes.",
+  },
+  description: {
+    en: "I build scalable business applications, ERP solutions and backend systems. Passionate about software engineering, DevOps, cybersecurity and data-driven technologies.",
+    fr: "Je conçois des applications métier évolutives, des solutions ERP et des systèmes backend. Passionné par le génie logiciel, le DevOps, la cybersécurité et les technologies orientées données.",
+  },
+  location: { en: "Tunisia", fr: "Tunisie" },
   email: "ibrahimmahdhi@gmail.com",
   phone: "+216 55970365",
   cvPath: "/Ibrahim-Mahdhi-CV.pdf",
@@ -22,14 +29,7 @@ export const personal: PersonalInfo = {
   siteUrl: "https://ibrahim-mahdhi.vercel.app",
 };
 
-export const navItems: NavItem[] = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
-];
+/** Section order of the home page and the navigation. */
+export const sectionIds: SectionId[] = ["home", "about", "experience", "skills", "projects", "education", "contact"];
 
 export const activeSocials = personal.socials.filter((s) => s.url.trim() !== "");
