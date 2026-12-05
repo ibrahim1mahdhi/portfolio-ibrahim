@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b86"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f87171"/>
+    </marker>
+    <style>
+      .zone { fill: #0d1320; stroke: #1c2638; stroke-width: 1.5; }
+      .zone-title { fill: #6b778d; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; }
+      .node { fill: #121a2b; stroke: #2a3750; stroke-width: 1.5; }
+      .node-accent { fill: #10213f; stroke: #3b82f6; stroke-width: 1.5; }
+      .node-ok { fill: #0f2a26; stroke: #22d3ee; stroke-width: 1.5; }
+      .title { fill: #e8edf6; font-size: 17px; font-weight: 600; }
+      .sub { fill: #a0abbf; font-size: 13px; }
+      .code { fill: #a0abbf; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .edge { stroke: #5b6b86; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .edge-label { fill: #6b778d; font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="#070b14"/>
+
+  <!-- Source -->
+  <rect class="node" x="40" y="60" width="220" height="76" rx="10"/>
+  <text class="title" x="150" y="92" text-anchor="middle">Developer</text>
+  <text class="sub" x="150" y="114" text-anchor="middle">push · pull request</text>
+
+  <rect class="node" x="330" y="60" width="240" height="76" rx="10"/>
+  <text class="title" x="450" y="92" text-anchor="middle">GitHub Repository</text>
+  <text class="code" x="450" y="114" text-anchor="middle">main branch</text>
+  <path class="edge" d="M260 98 H326"/>
+
+  <!-- CI zone -->
+  <rect class="zone" x="20" y="190" width="1360" height="300" rx="14"/>
+  <text class="zone-title" x="44" y="220">GITHUB ACTIONS — ci.yml</text>
+
+  <rect class="node" x="60" y="250" width="250" height="84" rx="10"/>
+  <text class="title" x="185" y="284" text-anchor="middle">Lint</text>
+  <text class="code" x="185" y="308" text-anchor="middle">ruff check · ruff format</text>
+
+  <rect class="node" x="60" y="370" width="250" height="96" rx="10"/>
+  <text class="title" x="185" y="402" text-anchor="middle">Tests</text>
+  <text class="code" x="185" y="425" text-anchor="middle">pytest + PostgreSQL service</text>
+  <text class="code" x="185" y="447" text-anchor="middle">alembic up → down → up</text>
+
+  <rect class="node-ok" x="400" y="370" width="270" height="96" rx="10"/>
+  <text class="title" x="535" y="402" text-anchor="middle">SonarQube Cloud</text>
+  <text class="sub" x="535" y="425" text-anchor="middle">coverage.xml · JUnit report</text>
+  <text class="sub" x="535" y="447" text-anchor="middle">waits for the quality gate</text>
+  <path class="edge" d="M310 418 H396"/>
+
+  <rect class="node" x="760" y="250" width="270" height="96" rx="10"/>
+  <text class="title" x="895" y="282" text-anchor="middle">Docker build</text>
+  <text class="sub" x="895" y="305" text-anchor="middle">multi-stage · non-root</text>
+  <text class="sub" x="895" y="327" text-anchor="middle">hash-locked deps, wheels only</text>
+  <path class="edge" d="M310 292 H756"/>
+  <path class="edge" d="M310 392 H345 V322 H756"/>
+  <text class="edge-label" x="470" y="282">needs lint + tests</text>
+
+  <rect class="node" x="760" y="370" width="270" height="96" rx="10"/>
+  <text class="title" x="895" y="402" text-anchor="middle">Smoke test</text>
+  <text class="sub" x="895" y="425" text-anchor="middle">real image + PostgreSQL</text>
+  <text class="code" x="895" y="447" text-anchor="middle">GET /health/ready → 200</text>
+  <path class="edge" d="M895 346 V366"/>
+
+  <rect class="node-accent" x="1110" y="370" width="240" height="96" rx="10"/>
+  <text class="title" x="1230" y="402" text-anchor="middle">GHCR</text>
+  <text class="sub" x="1230" y="425" text-anchor="middle">GitHub Container Registry</text>
+  <text class="code" x="1230" y="447" text-anchor="middle">:&lt;git-sha&gt; · :latest</text>
+  <path class="edge" d="M1030 418 H1106"/>
+  <text class="edge-label" x="1040" y="406">main only</text>
+
+  <path class="edge" d="M450 136 V186"/>
+
+  <!-- CD zone -->
+  <rect class="zone" x="20" y="530" width="560" height="300" rx="14"/>
+  <text class="zone-title" x="44" y="560">GITHUB ACTIONS — deploy.yml</text>
+
+  <rect class="node" x="60" y="590" width="480" height="84" rx="10"/>
+  <text class="title" x="300" y="622" text-anchor="middle">Triggered after a green CI</text>
+  <text class="sub" x="300" y="646" text-anchor="middle">push to main of this repository only — never fork code</text>
+
+  <rect class="node" x="60" y="710" width="480" height="84" rx="10"/>
+  <text class="title" x="300" y="742" text-anchor="middle">SSH + SCP</text>
+  <text class="code" x="300" y="766" text-anchor="middle">docker-compose.prod.yml · deploy.sh</text>
+  <path class="edge" d="M300 674 V706"/>
+
+  <path class="edge" d="M1230 466 V510 H500 V586"/>
+
+  <!-- Server zone -->
+  <rect class="zone" x="640" y="530" width="740" height="300" rx="14"/>
+  <text class="zone-title" x="664" y="560">LINUX SERVER — DOCKER COMPOSE</text>
+
+  <rect class="node" x="680" y="590" width="300" height="96" rx="10"/>
+  <text class="title" x="830" y="622" text-anchor="middle">deploy.sh</text>
+  <text class="sub" x="830" y="645" text-anchor="middle">pull image · compose up -d</text>
+  <text class="sub" x="830" y="667" text-anchor="middle">poll /health/ready</text>
+  <path class="edge" d="M540 752 H610 V638 H676"/>
+
+  <rect class="node-accent" x="1040" y="590" width="300" height="96" rx="10"/>
+  <text class="title" x="1190" y="622" text-anchor="middle">TaskFlow API</text>
+  <text class="sub" x="1190" y="645" text-anchor="middle">FastAPI · uvicorn</text>
+  <text class="code" x="1190" y="667" text-anchor="middle">127.0.0.1:8000</text>
+  <path class="edge" d="M980 638 H1036"/>
+
+  <rect class="node" x="1040" y="720" width="300" height="84" rx="10"/>
+  <text class="title" x="1190" y="752" text-anchor="middle">PostgreSQL 16</text>
+  <text class="sub" x="1190" y="776" text-anchor="middle">internal network · volume</text>
+  <path class="edge" d="M1190 686 V716"/>
+
+  <rect class="node" x="680" y="720" width="300" height="84" rx="10" stroke="#f87171" stroke-dasharray="5 4"/>
+  <text class="title" x="830" y="752" text-anchor="middle">Automatic rollback</text>
+  <text class="sub" x="830" y="776" text-anchor="middle">previous tag if health check fails</text>
+  <path d="M830 686 V716" stroke="#f87171" stroke-width="1.8" fill="none" marker-end="url(#arrow-red)"/>
+</svg>

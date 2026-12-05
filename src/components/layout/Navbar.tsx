@@ -35,6 +35,8 @@ export function Navbar() {
 
   // On sub-pages, section links point back to the home page anchors.
   const hrefFor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+  const onProjects = pathname.startsWith("/projects");
+  const isItemActive = (id: string) => (onHome ? active === id : onProjects && id === "projects");
 
   return (
     <header
@@ -57,7 +59,7 @@ export function Navbar() {
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
-            const isActive = onHome && active === item.id;
+            const isActive = isItemActive(item.id);
             return (
               <li key={item.id}>
                 <Link
@@ -109,7 +111,7 @@ export function Navbar() {
           >
             <ul className="container-page flex flex-col py-3">
               {navItems.map((item) => {
-                const isActive = onHome && active === item.id;
+                const isActive = isItemActive(item.id);
                 return (
                   <li key={item.id}>
                     <Link

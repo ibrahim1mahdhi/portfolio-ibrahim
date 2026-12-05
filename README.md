@@ -15,11 +15,12 @@ npm run lint
 
 ```
 src/
-  app/                    layout, home page, 404, /projects/[slug], OG image, icon, robots, sitemap
+  app/                    layout, home page, 404, /projects, /projects/[slug], OG image, icon, robots, sitemap
   components/
     layout/               Navbar, Footer
     sections/             Hero, About, Experience, Skills, Projects, Education, Certifications, Contact
-    ui/                   Button, SectionTitle, ProjectCard, ThemeToggle, Badge, Reveal, SocialIcon
+    projects/             catalogue (cards, filters, search) and detail-page sections, lightbox
+    ui/                   Button, SectionTitle, ThemeToggle, Badge, Reveal, SocialIcon
     providers/            ThemeProvider (next-themes)
   data/                   ← all editable content lives here
     personal.ts           name, contact info, socials, CV path, contact form endpoint
@@ -29,7 +30,7 @@ src/
   hooks/                  useActiveSection (navbar indicator)
   types/                  shared TypeScript types
 public/
-  images/projects/        project screenshots
+  projects/<slug>/        cover, architecture diagram and screenshots per project
   Ibrahim-Mahdhi-CV.pdf   (add this file to enable the Download CV button)
 ```
 
@@ -45,40 +46,12 @@ public/
 
 ## Projects
 
-Every project lives in `src/data/projects.ts`. Statuses:
+All projects live in `src/data/projects.ts` (types in `src/types/project.ts`), with their images in `public/projects/<slug>/`.
 
-- `planned` — not shown anywhere
-- `in-progress` — not shown anywhere
-- `published` — shown in the Projects section and gets its own page at `/projects/<slug>`
+- `planned` / `in-progress` → hidden everywhere, detail URL returns 404
+- `published` → listed on the home page and in `/projects` (search + category filters), with a full detail page at `/projects/<slug>`
 
-### Add a project
-
-Append an object to the `projects` array:
-
-```ts
-{
-  id: "my-project",
-  title: "My Project",
-  slug: "my-project",
-  category: "odoo",            // "odoo" | "devops" | "cybersecurity" | "data-science"
-  shortDescription: "…",
-  fullDescription: "…",
-  technologies: ["Odoo 19", "Python"],
-  features: ["…"],
-  image: "",                   // e.g. "/images/projects/my-project.png"
-  githubUrl: "",
-  demoUrl: "",
-  status: "planned",
-  featured: false,             // featured projects are listed first
-}
-```
-
-### Publish a project
-
-1. Add a real screenshot to `public/images/projects/` and set `image`.
-2. Fill `githubUrl` / `demoUrl` with real links (leave empty if none — empty links are hidden).
-3. Set `status: "published"`.
-4. Commit and push — Vercel rebuilds and the project appears. While every project is unpublished, the section shows the "Building new things. Stay tuned." empty state.
+Step-by-step guide (creating an entry, cover image, screenshots, architecture diagram, links, documentation, publishing): **[docs/ADDING_NEW_PROJECTS.md](docs/ADDING_NEW_PROJECTS.md)**.
 
 ## Deploy on Vercel
 

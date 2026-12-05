@@ -1,9 +1,12 @@
-import { Hammer } from "lucide-react";
-import { ProjectCard } from "@/components/ui/ProjectCard";
+import { ArrowRight, Hammer } from "lucide-react";
+import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { developmentAreas } from "@/data/projects";
 import { getPublishedProjects } from "@/lib/projects";
+
+const HOME_LIMIT = 3;
 
 export function Projects() {
   const published = getPublishedProjects();
@@ -11,15 +14,42 @@ export function Projects() {
   return (
     <section id="projects" className="border-y border-border bg-surface/40 py-24 sm:py-32">
       <div className="container-page">
-        <SectionTitle eyebrow="Projects" title="Selected work" />
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionTitle
+            eyebrow="Projects"
+            title="Selected work"
+            description="Engineering projects across ERP, DevOps, Cybersecurity and Data Science."
+            className="mb-0 md:mb-12"
+          />
+          {published.length > 0 && (
+            <Reveal className="mb-10 md:mb-12">
+              <ButtonLink href="/projects" variant="secondary">
+                View all projects <ArrowRight />
+              </ButtonLink>
+            </Reveal>
+          )}
+        </div>
 
         {published.length > 0 ? (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {published.map((project, i) => (
+            {published.slice(0, HOME_LIMIT).map((project, i) => (
               <Reveal as="li" key={project.id} delay={(i % 3) * 0.06}>
                 <ProjectCard project={project} />
               </Reveal>
             ))}
+            {published.length < HOME_LIMIT && (
+              <Reveal
+                as="li"
+                delay={0.1}
+                className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border-strong px-6 py-12 text-center"
+              >
+                <Hammer className="size-5 text-primary" aria-hidden="true" />
+                <p className="mt-4 font-medium">More projects in progress</p>
+                <p className="mt-1 max-w-xs text-sm text-muted">
+                  New work in Odoo, DevOps, Cybersecurity and Data Science is under development.
+                </p>
+              </Reveal>
+            )}
           </ul>
         ) : (
           <Reveal className="rounded-xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center sm:px-12">

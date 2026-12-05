@@ -1,14 +1,22 @@
-import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/Button";
-import { SocialIcon } from "@/components/ui/SocialIcon";
+import { ArchitectureSection } from "@/components/projects/ArchitectureSection";
+import { ChallengesSection } from "@/components/projects/ChallengesSection";
+import { DetailSection } from "@/components/projects/DetailSection";
+import { DocumentationSection } from "@/components/projects/DocumentationSection";
+import { ImplementationSection } from "@/components/projects/ImplementationSection";
+import { ProjectFeatures } from "@/components/projects/ProjectFeatures";
+import { ProjectHeader } from "@/components/projects/ProjectHeader";
+import { ProjectNavigation } from "@/components/projects/ProjectNavigation";
+import { ProjectOverview } from "@/components/projects/ProjectOverview";
+import { ResultsSection, hasResults } from "@/components/projects/ResultsSection";
+import { ScreenshotGallery } from "@/components/projects/ScreenshotGallery";
+import { TechnologyStack } from "@/components/projects/TechnologyStack";
+import { personal } from "@/data/personal";
 import { categoryLabels } from "@/data/projects";
-import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/projects";
+import { getAdjacentProjects, getProjectTechnologies, getPublishedProjectBySlug, getPublishedProjects } from "@/lib/projects";
 
-// Only published projects get a page; any other slug is a 404.
+// Only published projects get a page; any other slug (planned, in-progress, unknown) is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -19,10 +27,24 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = getPublishedProjectBySlug(slug);
   if (!project) return {};
+
+  const images = project.coverImage
+    ? [{ url: project.coverImage.src, width: project.coverImage.width, height: project.coverImage.height, alt: project.coverImage.alt }]
+    : undefined;
+
   return {
     title: project.title,
     description: project.shortDescription,
-    openGraph: { title: project.title, description: project.shortDescription },
+    keywords: [categoryLabels[project.category], ...getProjectTechnologies(project)],
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/projects/${project.slug}`,
+      title: `${project.title} · ${personal.name}`,
+      description: project.shortDescription,
+      images,
+    },
+    twitter: { card: "summary_large_image", title: project.title, description: project.shortDescription, images },
   };
 }
 
@@ -31,71 +53,31 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const project = getPublishedProjectBySlug(slug);
   if (!project) notFound();
 
+  const { previous, next } = getAdjacentProjects(project.slug);
+
   return (
-    <article className="pt-32 pb-24">
-      <div className="container-page max-w-4xl">
-        <ButtonLink href="/#projects" variant="ghost" size="sm" className="-ml-3">
-          <ArrowLeft /> All projects
-        </ButtonLink>
+    <article className="pt-28 pb-24 sm:pt-32">
+      <div className="container-page">
+        <ProjectHeader project={project} />
+        <ProjectOverview project={project} />
+        {project.features.length > 0 && <ProjectFeatures features={project.features} />}
+        <TechnologyStack technologies={project.technologies} />
+        {project.architecture && <ArchitectureSection architecture={project.architecture} />}
 
-        <p className="mt-8 font-mono text-xs tracking-wider text-accent uppercase">{categoryLabels[project.category]}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{project.title}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">{project.shortDescription}</p>
+        <DetailSection id="screenshots" eyebrow="Gallery" title="Screenshots">
+          <ScreenshotGallery screenshots={project.screenshots ?? []} />
+        </DetailSection>
 
-        {(project.githubUrl || project.demoUrl) && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {project.githubUrl && (
-              <ButtonLink href={project.githubUrl} external variant="secondary">
-                <SocialIcon platform="github" /> Source code
-              </ButtonLink>
-            )}
-            {project.demoUrl && (
-              <ButtonLink href={project.demoUrl} external>
-                <ExternalLink /> Live demo
-              </ButtonLink>
-            )}
-          </div>
+        {project.implementation && Object.keys(project.implementation).length > 0 && (
+          <ImplementationSection implementation={project.implementation} />
+        )}
+        {project.challenges && project.challenges.length > 0 && <ChallengesSection challenges={project.challenges} />}
+        {hasResults(project) && <ResultsSection project={project} />}
+        {project.documentation && project.documentation.length > 0 && (
+          <DocumentationSection documents={project.documentation} />
         )}
 
-        {project.image && (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-surface-2">
-            <Image
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              fill
-              priority
-              sizes="(min-width: 896px) 896px, 100vw"
-              className="object-cover"
-            />
-          </div>
-        )}
-
-        <div className="mt-12 grid gap-12 md:grid-cols-[1.4fr_1fr]">
-          <section>
-            <h2 className="text-lg font-semibold">Overview</h2>
-            <p className="mt-3 leading-relaxed text-muted">{project.fullDescription}</p>
-
-            <h2 className="mt-10 text-lg font-semibold">Features</h2>
-            <ul className="mt-4 space-y-2">
-              {project.features.map((f) => (
-                <li key={f} className="flex gap-3 text-sm leading-relaxed text-muted">
-                  <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </section>
-          <aside>
-            <h2 className="text-lg font-semibold">Technologies</h2>
-            <ul className="mt-4 flex flex-wrap gap-1.5">
-              {project.technologies.map((t) => (
-                <li key={t}>
-                  <Badge>{t}</Badge>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </div>
+        <ProjectNavigation previous={previous} next={next} />
       </div>
     </article>
   );

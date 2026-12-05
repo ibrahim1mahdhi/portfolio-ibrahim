@@ -70,31 +70,4 @@ export interface Certification {
   verificationUrl: string;
 }
 
-export type ProjectCategory = "odoo" | "devops" | "cybersecurity" | "data-science";
-
-export type ProjectStatus = "planned" | "in-progress" | "published";
-
-export interface Project {
-  id: string;
-  title: string;
-  slug: string;
-  category: ProjectCategory;
-  shortDescription: string;
-  fullDescription: string;
-  technologies: string[];
-  features: string[];
-  /** Path inside /public (e.g. "/images/projects/procureflow.png"). Empty = no image. */
-  image: string;
-  githubUrl: string;
-  demoUrl: string;
-  status: ProjectStatus;
-  featured: boolean;
-}
-
-export interface DevelopmentArea {
-  category: ProjectCategory;
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  focus: string[];
-}
+export * from "./project";
