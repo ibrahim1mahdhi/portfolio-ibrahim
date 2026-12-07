@@ -580,31 +580,429 @@ export const projects: ProjectSource[] = [
       en: "ProcureFlow — Advanced Procurement Management",
       fr: "ProcureFlow — Gestion avancée des achats",
     },
-    subtitle: { en: "End-to-end purchasing workflow on Odoo 19", fr: "Processus d'achat complet sur Odoo 19" },
+    subtitle: {
+      en: "Purchase requests, multi-level approvals, departmental budgets and vendor offer comparison on Odoo 19",
+      fr: "Demandes d'achat, validation multiniveau, budgets par département et comparaison des offres fournisseurs sur Odoo 19",
+    },
     category: "odoo",
-    status: "planned",
-    featured: false,
+    status: "published",
+    featured: true,
+    startDate: "2026-12",
+    endDate: "2026-12",
+
     shortDescription: {
-      en: "Purchase requests, multi-level approvals and departmental budgets on Odoo 19.",
-      fr: "Demandes d'achat, validation multiniveau et budgets par département sur Odoo 19.",
+      en: "An Odoo 19 module that takes a purchase from the employee's request to the vendor receipt: amount-based approvals, budget control, multi-vendor RFQs and an OWL dashboard.",
+      fr: "Un module Odoo 19 qui mène un achat de la demande de l'employé jusqu'à la réception fournisseur : validations selon le montant, contrôle budgétaire, appels d'offres multi-fournisseurs et tableau de bord OWL.",
     },
     fullDescription: {
-      en: "A procurement management system built on Odoo 19 covering purchase requests, approval rules based on amount thresholds, departmental budgets, vendor quotation comparison, automatic purchase order generation and receipt tracking.",
-      fr: "Un système de gestion des achats sur Odoo 19 : demandes d'achat, règles de validation selon des seuils de montant, budgets par département, comparaison des offres fournisseurs, génération automatique des bons de commande et suivi des réceptions.",
+      en: "ProcureFlow adds a complete purchase request process on top of Odoo Purchase. Employees create requests for their department; the department manager approves them, and a director also approves above a configurable amount or when the budget is exceeded. Approved requests are sent to several vendors as RFQs, offers are compared side by side and selecting one confirms it and cancels the others. Budget consumption follows the request from its estimate to the confirmed order amount, receipts are reflected back on the request, and a dashboard gives buyers and managers a live view of spend, approvals and budgets.",
+      fr: "ProcureFlow ajoute un processus complet de demande d'achat au-dessus d'Odoo Achats. Les employés créent des demandes pour leur département ; le responsable du département les valide, et un directeur valide en plus au-delà d'un montant configurable ou en cas de dépassement de budget. Les demandes approuvées sont envoyées à plusieurs fournisseurs sous forme d'appels d'offres, les offres sont comparées côte à côte, et la sélection de l'une la confirme et annule les autres. La consommation du budget suit la demande, de son estimation jusqu'au montant de la commande confirmée, les réceptions remontent sur la demande, et un tableau de bord donne aux acheteurs et aux responsables une vue en temps réel des dépenses, des validations et des budgets.",
     },
+    problemStatement: {
+      en: "In many companies, purchase requests travel by email or spreadsheet: approvals are not traceable, budgets are checked after the money is committed, and buyers re-type requests into purchase orders without comparing vendors.",
+      fr: "Dans beaucoup d'entreprises, les demandes d'achat circulent par e-mail ou tableur : les validations ne sont pas traçables, les budgets sont vérifiés après l'engagement de la dépense, et les acheteurs ressaisissent les demandes en bons de commande sans comparer les fournisseurs.",
+    },
+    solution: {
+      en: "Model the request as an Odoo document with its own workflow, security and audit trail, connected to the standard Purchase and Inventory apps so that approvals, budget checks, RFQs and receipts happen in one place.",
+      fr: "Modéliser la demande comme un document Odoo avec son propre workflow, sa sécurité et sa traçabilité, relié aux applications standard Achats et Inventaire, afin que validations, contrôles budgétaires, appels d'offres et réceptions se déroulent au même endroit.",
+    },
+    objectives: {
+      en: [
+        "Route every request to the right approver according to its amount and budget situation.",
+        "Block or escalate requests that exceed the department budget, depending on company policy.",
+        "Turn approved requests into RFQs for several vendors and compare offers before ordering.",
+        "Prevent purchase orders from being confirmed for requests that are not approved.",
+        "Give managers a clear view of spend, approvals and budget usage.",
+      ],
+      fr: [
+        "Orienter chaque demande vers le bon valideur selon son montant et la situation budgétaire.",
+        "Bloquer ou faire remonter les demandes qui dépassent le budget du département, selon la politique de l'entreprise.",
+        "Transformer les demandes approuvées en appels d'offres à plusieurs fournisseurs et comparer les offres avant de commander.",
+        "Empêcher la confirmation d'un bon de commande pour une demande non approuvée.",
+        "Donner aux responsables une vision claire des dépenses, des validations et de l'utilisation des budgets.",
+      ],
+    },
+    targetUsers: {
+      en: ["Employees requesting goods for their department", "Department managers and directors approving spend", "Buyers sourcing and ordering from vendors"],
+      fr: ["Employés qui demandent des achats pour leur département", "Responsables de département et directeurs qui valident les dépenses", "Acheteurs qui consultent les fournisseurs et passent les commandes"],
+    },
+    businessValue: {
+      en: [
+        "Every request has a complete approval history: who approved, when, with which feedback.",
+        "Budget overruns are visible before ordering, not at month end.",
+        "Competing offers are kept side by side, so the selected price can be justified.",
+      ],
+      fr: [
+        "Chaque demande dispose d'un historique de validation complet : qui a validé, quand et avec quel commentaire.",
+        "Les dépassements de budget sont visibles avant la commande, et non en fin de mois.",
+        "Les offres concurrentes restent comparables côte à côte, ce qui permet de justifier le prix retenu.",
+      ],
+    },
+
     features: [
-      { icon: "workflow", title: { en: "Multi-level approval workflow", fr: "Circuit de validation multiniveau" } },
-      { icon: "chart", title: { en: "Departmental budgets and overrun alerts", fr: "Budgets par département et alertes de dépassement" } },
-      { icon: "search", title: { en: "Vendor offer comparison", fr: "Comparaison des offres fournisseurs" } },
-      { icon: "document", title: { en: "Automatic purchase orders", fr: "Bons de commande automatiques" } },
+      {
+        icon: "workflow",
+        title: { en: "Multi-level approval", fr: "Validation multiniveau" },
+        description: {
+          en: "Department manager, then director above a configurable threshold or on budget exception; activities scheduled for the right approver, rejection with a mandatory reason.",
+          fr: "Responsable du département, puis directeur au-delà d'un seuil configurable ou en cas d'exception budgétaire ; activités planifiées pour le bon valideur, refus avec motif obligatoire.",
+        },
+      },
+      {
+        icon: "chart",
+        title: { en: "Departmental budgets", fr: "Budgets par département" },
+        description: {
+          en: "Consumed, remaining and usage per period; overrun either blocked or allowed with a justification, and an alert activity at a configurable threshold.",
+          fr: "Consommé, restant et taux d'utilisation par période ; dépassement bloqué ou autorisé avec justification, et activité d'alerte à un seuil configurable.",
+        },
+      },
+      {
+        icon: "search",
+        title: { en: "RFQs and offer comparison", fr: "Appels d'offres et comparaison" },
+        description: {
+          en: "One RFQ per vendor with prices from the vendor price lists, comparison grouped by vendor, and one-click selection that confirms the offer and cancels the others.",
+          fr: "Un appel d'offres par fournisseur avec les prix de ses tarifs, comparaison regroupée par fournisseur et sélection en un clic qui confirme l'offre et annule les autres.",
+        },
+      },
+      {
+        icon: "document",
+        title: { en: "Purchase and receipt integration", fr: "Intégration achats et réceptions" },
+        description: {
+          en: "Orders from a request cannot be confirmed until it is approved; partial and full receipts are reflected on the request.",
+          fr: "Les commandes issues d'une demande ne peuvent pas être confirmées avant son approbation ; les réceptions partielles et complètes remontent sur la demande.",
+        },
+      },
+      {
+        icon: "monitor",
+        title: { en: "OWL dashboard", fr: "Tableau de bord OWL" },
+        description: {
+          en: "Period and department filters, KPIs, spend by department, requests by status, top vendors, budgets and recent requests — every block opens the matching records.",
+          fr: "Filtres par période et par département, indicateurs, dépenses par département, demandes par statut, meilleurs fournisseurs, budgets et demandes récentes : chaque bloc ouvre les enregistrements correspondants.",
+        },
+      },
+      {
+        icon: "users",
+        title: { en: "Native Odoo user experience", fr: "Expérience Odoo native" },
+        description: {
+          en: "Counter banner on lists and kanban, approval stepper and budget gauge on the form, kanban cards coloured by budget status.",
+          fr: "Bandeau de compteurs sur les listes et le kanban, étapes de validation et jauge budgétaire sur la fiche, cartes kanban colorées selon l'état du budget.",
+        },
+      },
+      {
+        icon: "shield",
+        title: { en: "Security model", fr: "Modèle de sécurité" },
+        description: {
+          en: "Requester, Approver, Director and Administrator groups, record rules by department and multi-company rules; nobody approves their own request.",
+          fr: "Groupes Demandeur, Valideur, Directeur et Administrateur, règles d'accès par département et multi-société ; personne ne valide sa propre demande.",
+        },
+      },
+      {
+        icon: "test",
+        title: { en: "Automated tests", fr: "Tests automatisés" },
+        description: {
+          en: "36 Odoo tests covering the workflow, permissions, budgets, purchase integration, receipts and dashboard data.",
+          fr: "36 tests Odoo couvrant le workflow, les droits, les budgets, l'intégration achats, les réceptions et les données du tableau de bord.",
+        },
+      },
     ],
+
     technologies: {
-      languages: ["Python", "XML", "JavaScript"],
-      frameworks: ["Odoo 19", "OWL", "QWeb"],
+      languages: ["Python", "JavaScript", "XML", "SCSS"],
+      frameworks: ["Odoo 19", "OWL", "QWeb", "Chart.js"],
       databases: ["PostgreSQL"],
+      other: ["Odoo Purchase", "Odoo Inventory", "Odoo Employees", "Ruff"],
     },
-    githubUrl: "",
+    tags: ["Odoo 19", "Python", "OWL", "PostgreSQL", "Chart.js"],
+
+    architecture: {
+      overview: {
+        en: "ProcureFlow is a single Odoo module that depends only on purchase_stock, hr and mail, so it runs on both Community and Enterprise. It adds its own request, line, budget and approval-log models and extends the standard purchase order, receipt, company and settings models.",
+        fr: "ProcureFlow est un module Odoo unique qui dépend seulement de purchase_stock, hr et mail : il fonctionne donc sur Community comme sur Enterprise. Il ajoute ses propres modèles de demande, de ligne, de budget et d'historique de validation, et étend les modèles standard de bon de commande, de réception, de société et de paramètres.",
+      },
+      components: [
+        {
+          name: { en: "Request and lines", fr: "Demande et lignes" },
+          description: {
+            en: "procureflow.request with chatter and activities, its workflow states, approval level and budget status; lines with estimated price and suggested vendor.",
+            fr: "procureflow.request avec chatter et activités, ses états de workflow, son niveau de validation et son état budgétaire ; lignes avec prix estimé et fournisseur suggéré.",
+          },
+        },
+        {
+          name: { en: "Budgets", fr: "Budgets" },
+          description: {
+            en: "procureflow.budget per department and period, computing consumption from the committed requests, with a daily cron for usage alerts.",
+            fr: "procureflow.budget par département et par période, qui calcule la consommation à partir des demandes engagées, avec une tâche planifiée quotidienne pour les alertes.",
+          },
+        },
+        {
+          name: { en: "Purchase and Inventory extensions", fr: "Extensions Achats et Inventaire" },
+          description: {
+            en: "purchase.order blocks confirmation for unapproved requests and handles offer selection; stock.picking updates the request receipt status when a receipt is validated.",
+            fr: "purchase.order bloque la confirmation pour les demandes non approuvées et gère la sélection d'offre ; stock.picking met à jour l'état de réception de la demande à la validation.",
+          },
+        },
+        {
+          name: { en: "Wizards", fr: "Assistants" },
+          description: {
+            en: "RFQ wizard creating one quotation per vendor, and a rejection wizard with a mandatory reason.",
+            fr: "Assistant d'appel d'offres qui crée un devis par fournisseur, et assistant de refus avec motif obligatoire.",
+          },
+        },
+        {
+          name: { en: "OWL front end", fr: "Interface OWL" },
+          description: {
+            en: "Client action dashboard with Chart.js, custom list and kanban views with a counter banner, and form widgets for the approval stepper and budget gauge.",
+            fr: "Tableau de bord en action client avec Chart.js, vues liste et kanban personnalisées avec bandeau de compteurs, et widgets de fiche pour les étapes de validation et la jauge budgétaire.",
+          },
+        },
+      ],
+      dataFlow: {
+        en: [
+          "An employee creates a request; lines are priced from the best vendor price, or the product cost.",
+          "On submission, the approval level is computed from the amount, the threshold and the budget, and an activity is scheduled for the approver.",
+          "Each approval is logged; above the threshold or on budget exception, the director approves after the manager.",
+          "A buyer sends the approved request to several vendors; each RFQ is linked to the request.",
+          "Selecting an offer confirms that order and cancels the competing ones; the budget now uses the confirmed amount.",
+          "Validating receipts updates the request to partially or fully received.",
+        ],
+        fr: [
+          "Un employé crée une demande ; les lignes sont valorisées au meilleur prix fournisseur, ou au coût du produit.",
+          "À la soumission, le niveau de validation est calculé à partir du montant, du seuil et du budget, et une activité est planifiée pour le valideur.",
+          "Chaque validation est historisée ; au-delà du seuil ou en cas d'exception budgétaire, le directeur valide après le responsable.",
+          "Un acheteur envoie la demande approuvée à plusieurs fournisseurs ; chaque appel d'offres est rattaché à la demande.",
+          "La sélection d'une offre confirme la commande et annule les offres concurrentes ; le budget utilise alors le montant confirmé.",
+          "La validation des réceptions fait passer la demande en reçue partiellement ou totalement.",
+        ],
+      },
+    },
+
+    screenshots: [
+      {
+        src: "/projects/procureflow/screenshots/dashboard.webp",
+        alt: {
+          en: "ProcureFlow dashboard with KPIs, spend by department, requests by status, top vendors, budgets and recent requests",
+          fr: "Tableau de bord ProcureFlow avec indicateurs, dépenses par département, demandes par statut, meilleurs fournisseurs, budgets et demandes récentes",
+        },
+        caption: {
+          en: "Dashboard with period and department filters (demo data)",
+          fr: "Tableau de bord avec filtres par période et par département (données de démonstration)",
+        },
+        category: "Application Interface",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/projects/procureflow/screenshots/request-form.webp",
+        alt: {
+          en: "Purchase request form with the approval stepper, the budget gauge and the Over Budget ribbon",
+          fr: "Fiche de demande d'achat avec les étapes de validation, la jauge budgétaire et le bandeau Hors budget",
+        },
+        caption: {
+          en: "Request form: approval steps with approver and date, and budget usage including this request",
+          fr: "Fiche de demande : étapes de validation avec valideur et date, et utilisation du budget incluant cette demande",
+        },
+        category: "Application Interface",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/projects/procureflow/screenshots/requests-list.webp",
+        alt: {
+          en: "List of purchase requests with a counter banner for my requests and requests to approve",
+          fr: "Liste des demandes d'achat avec un bandeau de compteurs pour mes demandes et les demandes à valider",
+        },
+        caption: {
+          en: "Request list with counters; each tile applies the matching filter",
+          fr: "Liste des demandes avec compteurs ; chaque tuile applique le filtre correspondant",
+        },
+        category: "Application Interface",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/projects/procureflow/screenshots/requests-kanban.webp",
+        alt: {
+          en: "Kanban of purchase requests by status, with over-budget cards highlighted in red",
+          fr: "Kanban des demandes d'achat par statut, avec les cartes hors budget signalées en rouge",
+        },
+        caption: {
+          en: "Kanban by status with budget badges and deadlines",
+          fr: "Kanban par statut avec badges budgétaires et échéances",
+        },
+        category: "Application Interface",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/projects/procureflow/screenshots/budgets.webp",
+        alt: {
+          en: "Kanban of departmental budgets showing usage percentage, consumed, remaining and budget amounts",
+          fr: "Kanban des budgets par département avec taux d'utilisation, consommé, restant et montant du budget",
+        },
+        caption: {
+          en: "Departmental budgets with usage bars",
+          fr: "Budgets par département avec barres d'utilisation",
+        },
+        category: "Application Interface",
+        width: 1600,
+        height: 900,
+      },
+    ],
+
+    implementation: {
+      backend: {
+        summary: {
+          en: "Python business logic in Odoo models, written against the Odoo 19 API.",
+          fr: "Logique métier en Python dans des modèles Odoo, écrite pour l'API d'Odoo 19.",
+        },
+        points: {
+          en: [
+            "Workflow methods for submit, approve, reject, cancel and reset, with an approval log per decision.",
+            "Purchase order confirmation guarded through Odoo 19's confirmation hook.",
+            "Dashboard data computed server-side in one call, scoped by period and department.",
+          ],
+          fr: [
+            "Méthodes de workflow pour soumettre, valider, refuser, annuler et réinitialiser, avec un historique par décision.",
+            "Confirmation des bons de commande contrôlée via le hook de confirmation d'Odoo 19.",
+            "Données du tableau de bord calculées côté serveur en un seul appel, filtrées par période et par département.",
+          ],
+        },
+      },
+      frontend: {
+        summary: {
+          en: "OWL components registered in Odoo's standard registries, so they behave like native views.",
+          fr: "Composants OWL enregistrés dans les registres standard d'Odoo, pour se comporter comme des vues natives.",
+        },
+        points: {
+          en: [
+            "Client action dashboard using Odoo's Chart.js bundle, colour palette and currency formatting.",
+            "List and kanban views extended with a counter banner that drives the search filters.",
+            "Form widgets for the approval stepper and the budget gauge.",
+          ],
+          fr: [
+            "Tableau de bord en action client utilisant le bundle Chart.js, la palette de couleurs et le formatage monétaire d'Odoo.",
+            "Vues liste et kanban étendues avec un bandeau de compteurs qui pilote les filtres de recherche.",
+            "Widgets de fiche pour les étapes de validation et la jauge budgétaire.",
+          ],
+        },
+      },
+      security: {
+        summary: {
+          en: "Access is defined by groups and record rules, not by hiding buttons.",
+          fr: "Les accès sont définis par des groupes et des règles d'enregistrement, pas en masquant des boutons.",
+        },
+        points: {
+          en: [
+            "Requesters see their own requests, managers those of the departments they manage, directors and buyers all of them.",
+            "Multi-company record rules on requests and budgets.",
+            "Lines are locked after submission; only draft or cancelled requests can be deleted.",
+          ],
+          fr: [
+            "Les demandeurs voient leurs demandes, les responsables celles des départements qu'ils gèrent, les directeurs et acheteurs toutes.",
+            "Règles multi-société sur les demandes et les budgets.",
+            "Les lignes sont verrouillées après soumission ; seules les demandes en brouillon ou annulées peuvent être supprimées.",
+          ],
+        },
+      },
+      testing: {
+        summary: {
+          en: "36 Odoo tests run with the module's test tag.",
+          fr: "36 tests Odoo exécutés avec le tag de test du module.",
+        },
+        points: {
+          en: [
+            "Workflow and approval routing, including self-approval and department without manager.",
+            "Budget policies, alerts and consumption, purchase integration, partial receipts and offer selection.",
+            "Dashboard figures, counters, the late filter and the approval steps.",
+          ],
+          fr: [
+            "Workflow et routage des validations, y compris l'auto-validation et le département sans responsable.",
+            "Politiques budgétaires, alertes et consommation, intégration achats, réceptions partielles et sélection d'offre.",
+            "Chiffres du tableau de bord, compteurs, filtre des retards et étapes de validation.",
+          ],
+        },
+      },
+    },
+
+    challenges: [
+      {
+        challenge: {
+          en: "Requesters without purchase rights got access errors when the request computed its order and receipt information.",
+          fr: "Les demandeurs sans droits sur les achats obtenaient des erreurs d'accès lorsque la demande calculait ses informations de commande et de réception.",
+        },
+        solution: {
+          en: "Computed those values with elevated rights on read only, and kept the purchase order screens restricted to buyers.",
+          fr: "Calcul de ces valeurs avec des droits élevés en lecture seule, en gardant les écrans de bons de commande réservés aux acheteurs.",
+        },
+      },
+      {
+        challenge: {
+          en: "Several Odoo 19 API changes broke patterns from earlier versions: model constraints, group privileges and required stored computed fields.",
+          fr: "Plusieurs changements de l'API d'Odoo 19 ont cassé des pratiques des versions précédentes : contraintes de modèle, privilèges de groupes et champs calculés stockés obligatoires.",
+        },
+        solution: {
+          en: "Followed the Odoo 19 source for each case: models.Constraint, res.groups.privilege, and precompute on required computed fields.",
+          fr: "Alignement sur le code source d'Odoo 19 dans chaque cas : models.Constraint, res.groups.privilege et precompute sur les champs calculés obligatoires.",
+        },
+      },
+    ],
+
+    results: {
+      en: [
+        "36 automated tests passing on Odoo 19.",
+        "Runs on Community and Enterprise, depending only on standard Purchase, Inventory, Employees and Discuss.",
+        "Full process verified in the browser, from request to receipt.",
+      ],
+      fr: [
+        "36 tests automatisés au vert sur Odoo 19.",
+        "Fonctionne sur Community et Enterprise, avec uniquement les applications standard Achats, Inventaire, Employés et Discussion.",
+        "Processus complet vérifié dans le navigateur, de la demande à la réception.",
+      ],
+    },
+    futureImprovements: {
+      en: [
+        "Purchase agreements and blanket orders for recurring needs.",
+        "Approval delegation during absences.",
+        "Vendor performance indicators (delivery delays, price variance).",
+      ],
+      fr: [
+        "Contrats-cadres et commandes ouvertes pour les besoins récurrents.",
+        "Délégation de validation pendant les absences.",
+        "Indicateurs de performance fournisseurs (retards de livraison, écarts de prix).",
+      ],
+    },
+    documentation: [
+      {
+        title: { en: "README", fr: "README" },
+        type: "Technical Documentation",
+        url: "https://github.com/ibrahim1mahdhi/procureflow#readme",
+        description: {
+          en: "Business process, rules, features, installation and tests.",
+          fr: "Processus métier, règles, fonctionnalités, installation et tests.",
+        },
+      },
+      {
+        title: { en: "Installation", fr: "Installation" },
+        type: "Installation Guide",
+        url: "https://github.com/ibrahim1mahdhi/procureflow#installation",
+        description: {
+          en: "Install the module and configure thresholds, budgets and groups.",
+          fr: "Installer le module et configurer les seuils, les budgets et les groupes.",
+        },
+      },
+    ],
+
+    githubUrl: "https://github.com/ibrahim1mahdhi/procureflow",
     demoUrl: "",
+    coverImage: {
+      src: "/projects/procureflow/cover.webp",
+      alt: {
+        en: "ProcureFlow procurement dashboard in Odoo 19",
+        fr: "Tableau de bord des achats ProcureFlow dans Odoo 19",
+      },
+      width: 1280,
+      height: 720,
+    },
   },
   {
     id: "smartmanufacturing",
