@@ -42,7 +42,7 @@ public/
 | --- | --- |
 | GitHub / LinkedIn URLs | `src/data/personal.ts` → `socials[].url` (empty = hidden) |
 | CV download | drop the PDF at `public/Ibrahim-Mahdhi-CV.pdf` — the button appears automatically at the next build / dev reload |
-| Contact form sending | `src/data/personal.ts` → `contactFormEndpoint` (e.g. a Formspree endpoint). Empty = the form validates, then offers to open the visitor's email client |
+| Contact form sending | `src/data/personal.ts` → `contactFormEndpoint` (currently FormSubmit, sending to the address in `email`). Empty = the form validates, then offers to open the visitor's email client |
 | Production domain | `src/data/personal.ts` → `siteUrl` (used by SEO, Open Graph, sitemap) |
 | Certification links | `src/data/certifications.ts` → `verificationUrl` (empty = no link) |
 

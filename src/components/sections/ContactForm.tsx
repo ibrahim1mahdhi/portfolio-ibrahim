@@ -67,9 +67,15 @@ export function ContactForm({ dict }: { dict: FormDict }) {
       const res = await fetch(personal.contactFormEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(fields),
+        body: JSON.stringify({
+          ...fields,
+          _subject: `[Portfolio] ${fields.subject.trim()}`,
+          _template: "table",
+        }),
       });
-      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      // FormSubmit answers 200 with { success: "false" } when it refuses a message.
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      if (!res.ok || String(data.success) === "false") throw new Error(`Request failed (${res.status})`);
       setStatus({ kind: "sent" });
       setFields(empty);
     } catch {

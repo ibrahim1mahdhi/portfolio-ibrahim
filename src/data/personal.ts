@@ -16,7 +16,7 @@ export const personal: PersonalInfoSource = {
     fr: "Je conçois des applications métier évolutives, des solutions ERP et des systèmes backend. Passionné par le génie logiciel, le DevOps, la cybersécurité et les technologies orientées données.",
   },
   location: { en: "Tunisia", fr: "Tunisie" },
-  email: "ibrahimmahdhi@gmail.com",
+  email: "ibrahim1mahdhi1@gmail.com",
   phone: "+216 55970365",
   cvPath: "/Ibrahim-Mahdhi-CV.pdf",
   socials: [
@@ -24,7 +24,8 @@ export const personal: PersonalInfoSource = {
     { platform: "github", label: "GitHub", url: "" },
     { platform: "linkedin", label: "LinkedIn", url: "" },
   ],
-  contactFormEndpoint: "",
+  // FormSubmit (no account): the first message triggers a one-time activation email to this address.
+  contactFormEndpoint: "https://formsubmit.co/ajax/ibrahim1mahdhi1@gmail.com",
   // TODO: replace with your production domain once deployed (used for SEO / Open Graph).
   siteUrl: "https://ibrahim-mahdhi.vercel.app",
 };
