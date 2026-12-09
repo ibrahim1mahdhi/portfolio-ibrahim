@@ -1438,7 +1438,46 @@ export const projects: ProjectSource[] = [
       ],
     },
 
-    githubUrl: "",
+    documentation: [
+      {
+        title: { en: "README", fr: "README" },
+        type: "Technical Documentation",
+        url: "https://github.com/ibrahim1mahdhi/odoo-remote-attendance-ai#readme",
+        description: {
+          en: "How it works, measured results, quick start, licences and data.",
+          fr: "Fonctionnement, résultats mesurés, démarrage rapide, licences et données.",
+        },
+      },
+      {
+        title: { en: "Installation", fr: "Installation" },
+        type: "Installation Guide",
+        url: "https://github.com/ibrahim1mahdhi/odoo-remote-attendance-ai#démarrage-rapide",
+        description: {
+          en: "Run the AI service, install the Odoo module and configure it.",
+          fr: "Lancer le service IA, installer le module Odoo et le configurer.",
+        },
+      },
+      {
+        title: { en: "Evaluation report", fr: "Rapport d'évaluation" },
+        type: "Quality Report",
+        url: "https://github.com/ibrahim1mahdhi/odoo-remote-attendance-ai/blob/main/docs/05-evaluation.md",
+        description: {
+          en: "Every measured result (LFW, CelebA-Spoof, anomalies, end-to-end) and its limits.",
+          fr: "Tous les résultats mesurés (LFW, CelebA-Spoof, anomalies, bout en bout) et leurs limites.",
+        },
+      },
+      {
+        title: { en: "Privacy impact assessment", fr: "Analyse d'impact (AIPD)" },
+        type: "Technical Documentation",
+        url: "https://github.com/ibrahim1mahdhi/odoo-remote-attendance-ai/blob/main/docs/03-confidentialite-aipd.md",
+        description: {
+          en: "GDPR and Tunisian law 2004-63: data, measures, roles and residual risks (in French).",
+          fr: "RGPD et loi tunisienne 2004-63 : données, mesures, rôles et risques résiduels.",
+        },
+      },
+    ],
+
+    githubUrl: "https://github.com/ibrahim1mahdhi/odoo-remote-attendance-ai",
     demoUrl: "",
     coverImage: {
       src: "/projects/remote-attendance-ai/cover.webp",
