@@ -1005,6 +1005,452 @@ export const projects: ProjectSource[] = [
     },
   },
   {
+    id: "remote-attendance-ai",
+    slug: "remote-attendance-ai",
+    title: {
+      en: "Remote Attendance AI — Verified Remote Check-ins",
+      fr: "Remote Attendance AI — Pointages à distance vérifiés",
+    },
+    subtitle: {
+      en: "Odoo 19 HR Attendance with face, liveness and context checks at every remote check-in",
+      fr: "Odoo 19 Présences avec contrôle du visage, de la vivacité et du contexte à chaque pointage à distance",
+    },
+    category: "odoo",
+    status: "published",
+    featured: false,
+    startDate: "2026-12",
+    endDate: "2026-12",
+
+    shortDescription: {
+      en: "An Odoo 19 module and a computer-vision service that check who is really behind a remote check-in: the employee's face, a live presence and a usual context, with HR review for doubtful cases.",
+      fr: "Un module Odoo 19 et un service de vision par ordinateur qui vérifient qui est vraiment derrière un pointage à distance : le visage de l'employé, une présence réelle et un contexte habituel, avec révision RH des cas douteux.",
+    },
+    fullDescription: {
+      en: "In Odoo HR Attendance, a remote check-in is a single click: nothing proves that the employee is the one clicking. This project replaces that click with a webcam check. After explicit consent, the employee enrolls once; Odoo keeps only an encrypted face template, never an image. At each check-in, a burst of five frames and a context computed from the employee's own history go to a stateless AI service that compares the face (RetinaFace + ArcFace), checks that it is a live face and not a photo or a screen (MiniFASNetV2), and scores how unusual the time, day, device and place are (One-Class SVM). The engine accepts, rejects, or records the attendance and sends it to HR review, always with readable reasons. HR follow everything in a dashboard and a review queue, and retention jobs delete biometric data automatically.",
+      fr: "Dans Odoo Présences, un pointage à distance tient en un clic : rien ne prouve que c'est bien l'employé qui clique. Ce projet remplace ce clic par une vérification webcam. Après un consentement explicite, l'employé s'enrôle une fois ; Odoo ne conserve qu'un gabarit facial chiffré, jamais d'image. À chaque pointage, une rafale de cinq images et un contexte calculé à partir de l'historique de l'employé partent vers un service IA sans état qui compare le visage (RetinaFace + ArcFace), vérifie qu'il s'agit d'un visage réel et non d'une photo ou d'un écran (MiniFASNetV2), et évalue si l'heure, le jour, l'appareil et le lieu sont inhabituels (One-Class SVM). Le moteur accepte, rejette, ou enregistre le pointage et l'envoie en révision RH, toujours avec des raisons lisibles. Les RH suivent tout dans un tableau de bord et une file de révision, et des tâches de rétention suppriment automatiquement les données biométriques.",
+    },
+    problemStatement: {
+      en: "With remote work, attendance is declared from home with one click. A colleague can check in for someone else, a photo can stand in for a face, and nobody notices a check-in at 3 a.m. from another city.",
+      fr: "Avec le télétravail, la présence se déclare depuis chez soi en un clic. Un collègue peut pointer à la place d'un autre, une photo peut remplacer un visage, et personne ne remarque un pointage à 3 h du matin depuis une autre ville.",
+    },
+    solution: {
+      en: "Verify each remote check-in with three independent signals (face, liveness, context), combine them into accept / review / reject, and keep a human in the loop for every doubtful case, while treating face data as sensitive personal data from the first line of code.",
+      fr: "Vérifier chaque pointage à distance avec trois signaux indépendants (visage, vivacité, contexte), les combiner en accepter / réviser / rejeter, et garder un humain dans la boucle pour chaque cas douteux, en traitant les données du visage comme des données personnelles sensibles dès la première ligne de code.",
+    },
+    objectives: {
+      en: [
+        "Confirm that the person checking in remotely is the enrolled employee.",
+        "Detect photos and screens presented to the webcam.",
+        "Flag check-ins whose time, place or device is unusual for that employee.",
+        "Never decide alone on a doubtful case: send it to HR with its reasons.",
+        "Comply with GDPR and Tunisian law 2004-63: consent, encryption, retention, access control.",
+      ],
+      fr: [
+        "Confirmer que la personne qui pointe à distance est bien l'employé enrôlé.",
+        "Détecter les photos et les écrans présentés à la webcam.",
+        "Signaler les pointages dont l'heure, le lieu ou l'appareil sont inhabituels pour cet employé.",
+        "Ne jamais trancher seul un cas douteux : l'envoyer aux RH avec ses raisons.",
+        "Respecter le RGPD et la loi tunisienne 2004-63 : consentement, chiffrement, rétention, contrôle d'accès.",
+      ],
+    },
+    targetUsers: {
+      en: ["Remote employees checking in from home", "HR reviewers handling doubtful check-ins", "Data protection officers managing consent and biometric data"],
+      fr: ["Employés en télétravail qui pointent depuis chez eux", "Réviseurs RH qui traitent les pointages douteux", "Délégués à la protection des données qui gèrent consentements et données biométriques"],
+    },
+    businessValue: {
+      en: [
+        "Remote attendance that can be trusted without asking employees to come to the office.",
+        "HR time spent only on the doubtful cases, each with its scores and reasons.",
+        "Biometric processing designed for compliance: optional consent, encrypted templates, automatic deletion.",
+      ],
+      fr: [
+        "Des présences à distance fiables sans faire venir les employés au bureau.",
+        "Le temps des RH consacré aux seuls cas douteux, chacun avec ses scores et ses raisons.",
+        "Un traitement biométrique pensé pour la conformité : consentement facultatif, gabarits chiffrés, suppression automatique.",
+      ],
+    },
+
+    features: [
+      {
+        icon: "users",
+        title: { en: "Face verification", fr: "Vérification du visage" },
+        description: {
+          en: "RetinaFace detection and alignment, ArcFace 512-d embeddings, median cosine similarity over a burst of five frames; thresholds calibrated on LFW.",
+          fr: "Détection et alignement RetinaFace, embeddings ArcFace en 512 dimensions, similarité cosinus médiane sur une rafale de cinq images ; seuils calibrés sur LFW.",
+        },
+      },
+      {
+        icon: "shield",
+        title: { en: "Liveness (anti-spoofing)", fr: "Vivacité (anti-usurpation)" },
+        description: {
+          en: "MiniFASNetV2 rejects photos and screens; a MobileNetV3-Small trained on CelebA-Spoof was built and compared.",
+          fr: "MiniFASNetV2 rejette les photos et les écrans ; un MobileNetV3-Small entraîné sur CelebA-Spoof a été construit et comparé.",
+        },
+      },
+      {
+        icon: "alert",
+        title: { en: "Context anomalies", fr: "Anomalies de contexte" },
+        description: {
+          en: "One-Class SVM on the employee's own history (usual hour, working day, new IP or device, distance, implied speed, time since last event), with readable flags for HR.",
+          fr: "One-Class SVM sur l'historique de l'employé (heure habituelle, jour travaillé, nouvelle IP ou nouvel appareil, distance, vitesse implicite, délai depuis le dernier pointage), avec des indicateurs lisibles pour les RH.",
+        },
+      },
+      {
+        icon: "workflow",
+        title: { en: "Decision engine and HR review", fr: "Moteur de décision et révision RH" },
+        description: {
+          en: "Accept / uncertain / reject, most severe check wins; an unusual context alone never rejects; refusals need a note and every review is tracked.",
+          fr: "Accepter / incertain / rejeter, le contrôle le plus sévère l'emporte ; un contexte inhabituel seul ne rejette jamais ; un refus exige une note et chaque révision est tracée.",
+        },
+      },
+      {
+        icon: "secret",
+        title: { en: "Privacy by design", fr: "Confidentialité dès la conception" },
+        description: {
+          en: "Versioned consent, camera opened only after consent, Fernet-encrypted templates with the key outside the database, no stored images, daily retention jobs.",
+          fr: "Consentement versionné, caméra ouverte seulement après consentement, gabarits chiffrés Fernet avec une clé hors base, aucune image stockée, tâches de rétention quotidiennes.",
+        },
+      },
+      {
+        icon: "monitor",
+        title: { en: "OWL webcam check-in and HR dashboard", fr: "Pointage webcam OWL et tableau de bord RH" },
+        description: {
+          en: "Step-by-step webcam dialog patched into the attendance systray; dashboard with KPIs, attempts per day, decision mix, reasons and review queue.",
+          fr: "Fenêtre webcam par étapes intégrée au pointage du systray ; tableau de bord avec indicateurs, tentatives par jour, répartition des décisions, raisons et file de révision.",
+        },
+      },
+      {
+        icon: "chart",
+        title: { en: "Measured evaluation", fr: "Évaluation mesurée" },
+        description: {
+          en: "Reproducible scripts and reports: LFW verification, CelebA-Spoof liveness, simulated anomalies and an end-to-end evaluation with impostors and attacks.",
+          fr: "Scripts et rapports reproductibles : vérification sur LFW, vivacité sur CelebA-Spoof, anomalies simulées et évaluation de bout en bout avec imposteurs et attaques.",
+        },
+      },
+      {
+        icon: "test",
+        title: { en: "Automated tests", fr: "Tests automatisés" },
+        description: {
+          en: "36 Odoo tests and 56 Python tests for the service, the engine, the metrics and the simulator.",
+          fr: "36 tests Odoo et 56 tests Python pour le service, le moteur, les métriques et le simulateur.",
+        },
+      },
+    ],
+
+    technologies: {
+      languages: ["Python", "JavaScript", "XML", "SCSS"],
+      frameworks: ["Odoo 19", "OWL", "FastAPI", "PyTorch", "ONNX Runtime", "OpenCV", "scikit-learn"],
+      databases: ["PostgreSQL"],
+      other: ["RetinaFace", "ArcFace", "MiniFASNetV2", "MobileNetV3", "One-Class SVM", "Fernet encryption", "LFW", "CelebA-Spoof", "Pytest", "Ruff"],
+    },
+    tags: ["Odoo 19", "Computer Vision", "FastAPI", "PyTorch", "OWL"],
+
+    architecture: {
+      overview: {
+        en: "Two parts that only talk over HTTP on the same server. The Odoo module owns the business side: consent, encrypted templates, context from the attendance history, decisions, review and retention. The FastAPI service owns the models and is stateless: it receives images and references, returns scores and a decision, and keeps nothing.",
+        fr: "Deux parties qui ne communiquent qu'en HTTP sur le même serveur. Le module Odoo porte le métier : consentement, gabarits chiffrés, contexte issu de l'historique des présences, décisions, révision et rétention. Le service FastAPI porte les modèles et reste sans état : il reçoit images et références, renvoie scores et décision, et ne conserve rien.",
+      },
+      components: [
+        {
+          name: { en: "Odoo module hr_attendance_face", fr: "Module Odoo hr_attendance_face" },
+          description: {
+            en: "Consent, face template and verification models, controller routes, settings, security groups (employee, reviewer, biometric administrator) and two daily retention crons.",
+            fr: "Modèles de consentement, de gabarit et de vérification, routes de contrôleur, paramètres, groupes de sécurité (employé, réviseur, administrateur biométrie) et deux tâches de rétention quotidiennes.",
+          },
+        },
+        {
+          name: { en: "OWL front end", fr: "Interface OWL" },
+          description: {
+            en: "Patch of the attendance systray opening a webcam dialog (consent, enrollment, check-in), and an HR dashboard client action with an SVG chart.",
+            fr: "Patch du pointage du systray ouvrant une fenêtre webcam (consentement, enrôlement, pointage), et un tableau de bord RH en action client avec un graphique SVG.",
+          },
+        },
+        {
+          name: { en: "AI service (FastAPI)", fr: "Service IA (FastAPI)" },
+          description: {
+            en: "ONNX models for detection, recognition and liveness, the anomaly model and the decision engine, behind an API key on 127.0.0.1.",
+            fr: "Modèles ONNX de détection, de reconnaissance et de vivacité, modèle d'anomalie et moteur de décision, derrière une clé d'API sur 127.0.0.1.",
+          },
+        },
+        {
+          name: { en: "Training and evaluation", fr: "Entraînement et évaluation" },
+          description: {
+            en: "Attendance simulator, anomaly and liveness training on GPU, and evaluation scripts that regenerate every published figure.",
+            fr: "Simulateur de pointages, entraînement des modèles d'anomalie et de vivacité sur GPU, et scripts d'évaluation qui régénèrent chaque chiffre publié.",
+          },
+        },
+      ],
+      dataFlow: {
+        en: [
+          "The employee clicks Check in; the plain systray route is closed for employees under face verification.",
+          "The webcam dialog captures five frames; Odoo decrypts the employee's template and computes the context from their history.",
+          "The AI service detects and aligns the face, compares it with the template, scores liveness and the context, and returns a decision with reasons.",
+          "Odoo records the verification, then records the attendance (accepted or uncertain) or refuses it (rejected, or recorded for review in flag mode).",
+          "Uncertain and rejected attempts appear in the HR review queue; retention jobs later delete logs, evidence and orphan templates.",
+        ],
+        fr: [
+          "L'employé clique sur Check in ; la route classique du systray est fermée aux employés soumis à la vérification faciale.",
+          "La fenêtre webcam capture cinq images ; Odoo déchiffre le gabarit de l'employé et calcule le contexte à partir de son historique.",
+          "Le service IA détecte et aligne le visage, le compare au gabarit, évalue la vivacité et le contexte, et renvoie une décision avec ses raisons.",
+          "Odoo enregistre la vérification, puis enregistre le pointage (accepté ou incertain) ou le refuse (rejeté, ou enregistré pour révision en mode signalement).",
+          "Les tentatives incertaines et rejetées arrivent dans la file de révision RH ; des tâches de rétention suppriment ensuite journaux, preuves et gabarits orphelins.",
+        ],
+      },
+    },
+
+    screenshots: [
+      {
+        src: "/projects/remote-attendance-ai/screenshots/dashboard.webp",
+        alt: {
+          en: "Face verification dashboard with KPI tiles, attempts per day by decision, decision mix, reasons and review queue",
+          fr: "Tableau de bord de vérification faciale avec indicateurs, tentatives par jour par décision, répartition des décisions, raisons et file de révision",
+        },
+        caption: {
+          en: "HR dashboard on the local test database, after the developer's own test check-ins",
+          fr: "Tableau de bord RH sur la base de test locale, après les pointages de test du développeur",
+        },
+        category: "Application Interface",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/remote-attendance-ai/screenshots/consent-dialog.webp",
+        alt: {
+          en: "Webcam dialog, consent step: what happens to the data and an explicit consent checkbox",
+          fr: "Fenêtre webcam, étape de consentement : ce que deviennent les données et une case de consentement explicite",
+        },
+        caption: {
+          en: "Consent first: the camera only opens after the employee agrees",
+          fr: "Le consentement d'abord : la caméra ne s'ouvre qu'après l'accord de l'employé",
+        },
+        category: "Application Interface",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/remote-attendance-ai/screenshots/enroll-dialog.webp",
+        alt: {
+          en: "Webcam dialog, enrollment step with an oval face guide (Chrome's test camera)",
+          fr: "Fenêtre webcam, étape d'enrôlement avec un guide ovale pour le visage (caméra de test de Chrome)",
+        },
+        caption: {
+          en: "Enrollment with a face guide; the video is Chrome's test camera, not a real face",
+          fr: "Enrôlement avec un guide pour le visage ; la vidéo est la caméra de test de Chrome, pas un vrai visage",
+        },
+        category: "Application Interface",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/remote-attendance-ai/screenshots/verification-rejected.webp",
+        alt: {
+          en: "Verification record of a rejected check-out: photo on a phone detected, liveness 0.037, unusual context",
+          fr: "Fiche d'une sortie rejetée : photo sur téléphone détectée, vivacité 0,037, contexte inhabituel",
+        },
+        caption: {
+          en: "A real attack: a phone showing the employee's photo was rejected (spoof_suspected)",
+          fr: "Une vraie attaque : un téléphone montrant la photo de l'employé a été rejeté (spoof_suspected)",
+        },
+        category: "Application Interface",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/remote-attendance-ai/screenshots/verification-review.webp",
+        alt: {
+          en: "Verification record waiting for review: face and liveness passed, check-out 3.5 minutes after check-in flagged",
+          fr: "Fiche en attente de révision : visage et vivacité validés, sortie 3,5 minutes après l'entrée signalée",
+        },
+        caption: {
+          en: "Face and liveness passed, but a check-out minutes after check-in goes to HR review (repeated_quickly)",
+          fr: "Visage et vivacité validés, mais une sortie quelques minutes après l'entrée part en révision RH (repeated_quickly)",
+        },
+        category: "Application Interface",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/remote-attendance-ai/screenshots/settings.webp",
+        alt: {
+          en: "Face verification settings: enforcement mode, policy version, evidence and log retention, AI service URL and key",
+          fr: "Paramètres de vérification faciale : mode d'application, version de la politique, rétention des preuves et des journaux, URL et clé du service IA",
+        },
+        caption: {
+          en: "Company settings: enforcement, policy version, retention and AI service",
+          fr: "Paramètres de la société : application, version de la politique, rétention et service IA",
+        },
+        category: "Application Interface",
+        width: 1440,
+        height: 900,
+      },
+    ],
+
+    implementation: {
+      backend: {
+        summary: {
+          en: "Odoo 19 models and controllers on one side, a stateless FastAPI service on the other.",
+          fr: "Modèles et contrôleurs Odoo 19 d'un côté, service FastAPI sans état de l'autre.",
+        },
+        points: {
+          en: [
+            "The check-in route records the verification, then calls the standard attendance action, so overtime and reports keep working.",
+            "The context sent to the anomaly model is computed in Odoo with the same rules as the simulator the model was trained on.",
+            "If the AI service is down, the attendance is recorded and sent to review instead of blocking the employee.",
+            "The service checks pinned SHA-256 hashes of every downloaded model.",
+          ],
+          fr: [
+            "La route de pointage enregistre la vérification, puis appelle l'action de présence standard : heures supplémentaires et rapports continuent de fonctionner.",
+            "Le contexte envoyé au modèle d'anomalie est calculé dans Odoo avec les mêmes règles que le simulateur sur lequel il a été entraîné.",
+            "Si le service IA est indisponible, le pointage est enregistré et envoyé en révision au lieu de bloquer l'employé.",
+            "Le service vérifie les empreintes SHA-256 de chaque modèle téléchargé.",
+          ],
+        },
+      },
+      frontend: {
+        summary: {
+          en: "OWL components patched into Odoo's own attendance menu and registered as a client action.",
+          fr: "Composants OWL greffés sur le menu de présence d'Odoo et enregistrés comme action client.",
+        },
+        points: {
+          en: [
+            "Webcam dialog in three steps with an oval face guide, burst capture through a canvas and a result card.",
+            "Dashboard with an SVG stacked chart, hover tooltip and table view; status colours always come with an icon and a label.",
+            "Theme SCSS variables, so both views follow Odoo's light and dark modes.",
+          ],
+          fr: [
+            "Fenêtre webcam en trois étapes avec guide ovale, capture en rafale via un canvas et carte de résultat.",
+            "Tableau de bord avec graphique SVG empilé, info-bulle au survol et vue tableau ; les couleurs de statut sont toujours accompagnées d'une icône et d'un libellé.",
+            "Variables SCSS du thème : les deux vues suivent les modes clair et sombre d'Odoo.",
+          ],
+        },
+      },
+      security: {
+        summary: {
+          en: "Biometric data is encrypted, minimised and deleted on schedule; access is split between three roles.",
+          fr: "Les données biométriques sont chiffrées, minimisées et supprimées à échéance ; l'accès est réparti entre trois rôles.",
+        },
+        points: {
+          en: [
+            "Templates encrypted with Fernet; the key comes from an environment variable, never from the database.",
+            "Reviewers see scores and reasons but never templates; the encrypted field is readable by the system administrator only.",
+            "Withdrawing consent deletes the template at once; logs are deleted after 180 days and optional evidence after 30 days by default.",
+            "Data protection impact assessment written for GDPR and Tunisian law 2004-63.",
+          ],
+          fr: [
+            "Gabarits chiffrés avec Fernet ; la clé vient d'une variable d'environnement, jamais de la base.",
+            "Les réviseurs voient scores et raisons mais jamais les gabarits ; le champ chiffré n'est lisible que par l'administrateur système.",
+            "Le retrait du consentement supprime immédiatement le gabarit ; les journaux sont supprimés après 180 jours et les preuves facultatives après 30 jours par défaut.",
+            "Analyse d'impact rédigée pour le RGPD et la loi tunisienne 2004-63.",
+          ],
+        },
+      },
+      testing: {
+        summary: {
+          en: "92 automated tests, plus evaluation scripts on public datasets.",
+          fr: "92 tests automatisés, plus des scripts d'évaluation sur des jeux de données publics.",
+        },
+        points: {
+          en: [
+            "36 Odoo tests: consent, encryption, access rights, check-in routes with a mocked AI service, review, retention, dashboard and context computation.",
+            "56 Python tests: API, decision engine, anomaly model, metrics, simulator and real models on LFW images.",
+            "Evaluation reports regenerated by scripts, never edited by hand.",
+          ],
+          fr: [
+            "36 tests Odoo : consentement, chiffrement, droits d'accès, routes de pointage avec un service IA simulé, révision, rétention, tableau de bord et calcul du contexte.",
+            "56 tests Python : API, moteur de décision, modèle d'anomalie, métriques, simulateur et vrais modèles sur des images LFW.",
+            "Rapports d'évaluation régénérés par des scripts, jamais modifiés à la main.",
+          ],
+        },
+      },
+    },
+
+    challenges: [
+      {
+        challenge: {
+          en: "The liveness model trained on CelebA-Spoof was almost perfect on validation (AUC 0.9999) but accepted most full-frame screen attacks of the test split.",
+          fr: "Le modèle de vivacité entraîné sur CelebA-Spoof était presque parfait en validation (AUC 0,9999) mais acceptait la plupart des attaques par écran plein cadre du jeu de test.",
+        },
+        solution: {
+          en: "Inspected the crops to find that it had learnt screen bezels, retrained with face-only crops, reported both versions honestly, and kept the pretrained MiniFASNetV2 in production with human review for doubtful cases.",
+          fr: "Inspection des recadrages pour découvrir qu'il avait appris les bords d'écran, réentraînement avec des recadrages centrés sur le visage, publication honnête des deux versions, et maintien de MiniFASNetV2 en production avec révision humaine des cas douteux.",
+        },
+      },
+      {
+        challenge: {
+          en: "Confident liveness scores were rounded to exactly 1.0 in float32, so attacks and live faces could not be separated at the useful thresholds.",
+          fr: "Les scores de vivacité très confiants étaient arrondis à exactement 1,0 en float32 : attaques et visages réels devenaient inséparables aux seuils utiles.",
+        },
+        solution: {
+          en: "Computed the softmax in float64 and rounded thresholds to 10⁻⁶ instead of 10⁻³.",
+          fr: "Calcul du softmax en float64 et arrondi des seuils à 10⁻⁶ au lieu de 10⁻³.",
+        },
+      },
+      {
+        challenge: {
+          en: "No public dataset of remote check-ins exists to train or evaluate the anomaly model.",
+          fr: "Aucun jeu de données public de pointages en télétravail n'existe pour entraîner ou évaluer le modèle d'anomalie.",
+        },
+        solution: {
+          en: "Wrote a documented simulator with six injected anomaly types, trained on normal events only, and labelled every anomaly figure as a simulation result.",
+          fr: "Écriture d'un simulateur documenté avec six types d'anomalies injectées, entraînement sur des pointages normaux uniquement, et chaque chiffre d'anomalie présenté comme résultat de simulation.",
+        },
+      },
+    ],
+
+    results: {
+      en: [
+        "Face verification on LFW (6,000 pairs): EER 0.27 %, 10-fold accuracy 99.83 %; no impostor pair accepted at the production threshold.",
+        "End-to-end on 394 people of CelebA-Spoof: 0 of 1,182 impostor attempts accepted; 66 % of genuine attempts accepted outright.",
+        "Photo and screen attacks of the enrolled person accepted in 9.4 % of cases, mask attacks in 45.7 %: masks remain the main limit, documented as such.",
+        "Context anomalies (simulation): 97.8 % detected for 0.7 % false alarms with the One-Class SVM.",
+        "About 160 ms per image on CPU from detection to decision.",
+        "Tested on a real webcam through Odoo: a live check-in was accepted and a photo shown on a phone was rejected.",
+      ],
+      fr: [
+        "Vérification faciale sur LFW (6 000 paires) : EER 0,27 %, exactitude en 10 plis 99,83 % ; aucune paire d'imposteurs acceptée au seuil de production.",
+        "Bout en bout sur 394 personnes de CelebA-Spoof : 0 tentative d'imposteur acceptée sur 1 182 ; 66 % des tentatives authentiques acceptées directement.",
+        "Attaques par photo ou écran de la personne enrôlée acceptées dans 9,4 % des cas, par masque dans 45,7 % : les masques restent la principale limite, documentée comme telle.",
+        "Anomalies de contexte (simulation) : 97,8 % détectées pour 0,7 % de fausses alertes avec le One-Class SVM.",
+        "Environ 160 ms par image sur CPU, de la détection à la décision.",
+        "Testé sur une vraie webcam via Odoo : un pointage réel accepté, une photo présentée sur un téléphone rejetée.",
+      ],
+    },
+    lessonsLearned: {
+      en: [
+        "A near-perfect validation score can hide a shortcut: looking at the data explained what the metrics could not.",
+        "For biometrics, the decision engine matters as much as the models: an uncertain zone with human review is what makes the system usable.",
+      ],
+      fr: [
+        "Un score de validation quasi parfait peut cacher un raccourci : regarder les données a expliqué ce que les métriques ne disaient pas.",
+        "En biométrie, le moteur de décision compte autant que les modèles : une zone incertaine avec révision humaine rend le système utilisable.",
+      ],
+    },
+    futureImprovements: {
+      en: [
+        "Active liveness: a random head-turn challenge checked from the facial landmarks, against masks and replayed videos.",
+        "Liveness thresholds tuned on real webcam captures.",
+        "A recognition model under a commercial-friendly licence, and a demographic bias evaluation.",
+      ],
+      fr: [
+        "Vivacité active : un mouvement de tête aléatoire vérifié à partir des points du visage, contre les masques et les vidéos rejouées.",
+        "Seuils de vivacité réglés sur des captures webcam réelles.",
+        "Un modèle de reconnaissance sous licence compatible avec un usage commercial, et une évaluation des biais démographiques.",
+      ],
+    },
+
+    githubUrl: "",
+    demoUrl: "",
+    coverImage: {
+      src: "/projects/remote-attendance-ai/cover.webp",
+      alt: {
+        en: "Face verification dashboard of Remote Attendance AI in Odoo 19",
+        fr: "Tableau de bord de vérification faciale de Remote Attendance AI dans Odoo 19",
+      },
+      width: 1280,
+      height: 720,
+    },
+  },
+  {
     id: "smartmanufacturing",
     slug: "smartmanufacturing",
     title: {
